@@ -321,8 +321,43 @@ body.film .nav{display:none!important}
 body.film .btn{color:#0f1222}
 body.film .btn.pri{color:var(--acc-ink)}
 body.film .rec{color:#2b2d42}
+/* liste des jeux */
+.modes{grid-template-columns:1fr!important;gap:10px;margin:14px 0}
+body[data-v="pro"] .modes{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:760px}
+.mode{display:flex!important;align-items:center;gap:14px;padding:16px!important;text-align:left;width:100%}
+.mode .e{font-size:30px;flex:none}
+.mode .mbody{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.mode .n{margin-top:0!important;font-size:18px}
+.mode .d{font-size:14px;line-height:1.35}
+.mode .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.mode .tags i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
+body[data-v="kids"] .mode .tags i{background:#ffffff33;color:#fff}
+.mode .go{font-size:30px;line-height:1;opacity:.45;flex:none}
+/* page de jeu plein écran */
+.gpage{position:fixed;inset:0;z-index:55;background:var(--bg);overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 16px 28px}
+body[data-v="kids"] .gpage{background:linear-gradient(180deg,#bfe6ff,#eaf7ff)}
+.ghead{max-width:560px;margin:0 auto 12px;display:flex;gap:12px;align-items:flex-start}
+.gback{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.gt{font-weight:800;font-size:20px;line-height:1.2}
+.gd{color:var(--muted);font-size:14px;margin-top:2px}
+.gpage .game{max-width:560px!important;margin:0 auto}
+body.gameopen{overflow:hidden}
+body.gameopen .nav{display:none!important}
+/* caméra selfie du mode tournage */
+#cam,.shade,.filmtip{display:none}
+body.film #cam{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);z-index:0}
+body.film .shade{display:block;position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#0f1222cc 0%,#0f122255 35%,#0f122277 65%,#0f1222dd 100%)}
+body.film.camoff #cam,body.film.camoff .shade{display:none}
+body.film .game>*:not(#cam):not(.shade):not(.filmhead){position:relative;z-index:1}
+body.film .filmhead{z-index:2}
+body.film .filmtip{display:block;text-align:center;font-size:13px;color:#ffffffd0;margin:10px auto 0;max-width:420px}
+body.film .filmtip:empty{display:none}
+/* cartes enfants : couleurs visibles */
+body[data-v="kids"] .face.front.c0{background:#ff6b6b}body[data-v="kids"] .face.front.c1{background:#4aa8ff}body[data-v="kids"] .face.front.c2{background:#33c27a}
+body[data-v="kids"] .face.front.c3{background:#8b7cf6}body[data-v="kids"] .face.front.c4{background:#ff8fc0}body[data-v="kids"] .face.front.c5{background:#ffb02e}
+/* barre d'onglets collée en bas */
+body:not([data-v="pro"]) .nav{left:0;right:0;bottom:0;transform:none;width:100%;border-radius:22px 22px 0 0;padding:8px max(8px,calc(50% - 232px)) calc(8px + env(safe-area-inset-bottom))}
 body{padding-top:env(safe-area-inset-top)}
-.nav{margin-bottom:env(safe-area-inset-bottom)}
 body.film .game{padding-top:calc(70px + env(safe-area-inset-top))}
 body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
 </style>
@@ -494,8 +529,13 @@ body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
     <h2 class="only-kids">On joue !</h2>
     <h2 class="only-pro">Entraînement</h2>
     <p class="lead only-pro">Épelez à voix haute, comme au téléphone. Le micro vérifie chaque lettre.</p>
+    <p class="lead only-public">Choisissez un jeu. Dans chacun, vous épelez des mots à voix haute avec l'alphabet international.</p>
+    <p class="lead only-kids">Choisis un jeu, puis épelle les mots à voix haute !</p>
     <div class="modes" id="modes"></div>
+    <div class="gpage hide" id="gpage">
+    <div class="ghead"><button class="gback" id="gBack">← Retour</button><div><div class="gt" id="gTitle"></div><div class="gd" id="gDesc"></div></div></div>
     <div class="card game">
+      <video id="cam" playsinline muted autoplay></video><div class="shade"></div>
       <div class="filmhead"><span class="sc-logo">PV</span><span>Papa Victor</span><span class="tag">#DéfiPapaVictor</span><button id="filmExit" aria-label="Quitter le mode tournage">✕</button></div>
       <div class="hud">
         <span class="pill" id="mInfo">Prêt ?</span>
@@ -505,7 +545,9 @@ body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
       <input class="field hide" id="prenomIn" maxlength="20" placeholder="Ton prénom" autocomplete="off" style="margin-top:16px">
       <div class="target ghost" id="mWord"></div>
       <div class="letters" id="slots"></div>
-      <div id="startZone"><button class="btn pri" id="startBtn">▶ Partir !</button></div>
+      <div id="startZone"><button class="btn pri" id="startBtn">▶ Partir !</button>
+        <p class="filmtip" id="camNote"></p>
+        <p class="filmtip">Astuce : lancez l'enregistrement d'écran de votre téléphone avant d'appuyer sur « Partir » pour garder la vidéo avec le son.</p></div>
       <div id="micZone" class="hide">
         <button class="mic" id="micBtn" aria-label="Micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <div class="heard" id="heard"></div>
@@ -523,6 +565,7 @@ body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
         <div class="seg" id="langSeg" title="Reconnaissance vocale"><button data-l="fr-FR" class="on">Accent FR</button><button data-l="en-US">EN</button></div>
       </div>
       <div class="note hide" id="mNote"></div>
+    </div>
     </div>
   </section>
 
@@ -577,9 +620,19 @@ const WORDS={
   pro:["DUPONT","MARTIN","BERTRAND","LEFEBVRE","GUILLAUME","ROUSSEAU","FONTAINE","MOREAU","PETIT","DUBOIS","BLANCHARD","VASSEUR","PERRIN","BONNET","THIBAULT","DESCHAMPS","CHEVALIER","LEBLANC","MERCIER","WEBER","KOWALSKI","NGUYEN","YILMAZ","BENOIT","DIALLO","FERREIRA","GARCIA","HOARAU","JOUBERT","QUENTIN"]
 };
 const MODES={
-  public:[{id:"monde",k:"sprint",n:5,world:true,e:"🌍",t:"Défi mondial",d:"Les mêmes 5 mots pour toute la planète",c:"c1"},{id:"sprint",k:"sprint",n:5,e:"⚡",t:"Sprint",d:"5 mots enchaînés",c:"c0"},{id:"jour",k:"jour",e:"⭐",t:"Mot du jour",d:"Le même pour tous",c:"c3"},{id:"prenom",k:"prenom",e:"🙋",t:"Mon prénom",d:"Le plus vite possible",c:"c4"},{id:"libre",k:"libre",e:"🎯",t:"Libre",d:"Sans chrono",c:"c2"}],
-  kids:[{id:"monde",k:"sprint",n:3,world:true,e:"🌍",t:"Défi du monde",d:"Les mêmes mots pour tous les enfants",c:"c1"},{id:"prenom",k:"prenom",e:"🙋",t:"Mon prénom",d:"Épelle-le vite !",c:"c4"},{id:"course",k:"sprint",n:3,e:"🏁",t:"La course",d:"3 mots rigolos",c:"c0"},{id:"libre",k:"libre",e:"🐢",t:"Tranquille",d:"Sans chrono, avec aide",c:"c2"},{id:"jour",k:"jour",e:"⭐",t:"Mot du jour",d:"Un nouveau chaque jour",c:"c3"}],
-  pro:[{id:"serie",k:"sprint",n:5,e:"",t:"Série chronométrée",d:"5 noms de famille courants",c:""},{id:"libre",k:"libre",e:"",t:"Entraînement libre",d:"Sans chrono, avec indices",c:""}]
+  public:[
+    {id:"monde",k:"sprint",n:5,world:true,e:"🌍",t:"Défi mondial",d:"Les mêmes 5 mots pour toute la planète aujourd'hui. Comparez votre score avec vos amis.",tags:["Chrono","1 nouveau défi par jour"],c:"c1"},
+    {id:"sprint",k:"sprint",n:5,e:"⚡",t:"Sprint",d:"5 mots tirés au hasard, à enchaîner le plus vite possible. Rejouez autant que vous voulez pour battre votre record.",tags:["Chrono","Illimité"],c:"c0"},
+    {id:"prenom",k:"prenom",e:"🙋",t:"Mon prénom",d:"Tapez votre prénom, ou celui d'un ami, puis épelez-le à toute vitesse. Parfait pour une vidéo.",tags:["Chrono","Défi vidéo"],c:"c4"},
+    {id:"libre",k:"libre",e:"🎯",t:"Entraînement",d:"Des mots au hasard, à votre rythme. Un bouton Indice vous aide si vous bloquez.",tags:["Sans chrono","Avec indices"],c:"c2"}],
+  kids:[
+    {id:"monde",k:"sprint",n:3,world:true,e:"🌍",t:"Défi du monde",d:"3 mots, les mêmes pour tous les enfants aujourd'hui. Qui sera le plus rapide ?",tags:["Chrono","1 par jour"],c:"c1"},
+    {id:"course",k:"sprint",n:3,e:"🏁",t:"La course",d:"3 mots rigolos à épeler le plus vite possible. Tu peux rejouer autant que tu veux !",tags:["Chrono"],c:"c0"},
+    {id:"prenom",k:"prenom",e:"🙋",t:"Mon prénom",d:"Écris ton prénom, puis épelle-le à toute vitesse !",tags:["Chrono"],c:"c4"},
+    {id:"libre",k:"libre",e:"🐢",t:"Tranquille",d:"Sans chrono : l'aide est écrite sous chaque lettre.",tags:["Sans chrono","Avec aide"],c:"c2"}],
+  pro:[
+    {id:"serie",k:"sprint",n:5,e:"",t:"Série chronométrée",d:"5 noms de famille courants à épeler d'affilée, comme au téléphone.",tags:["Chrono"],c:""},
+    {id:"libre",k:"libre",e:"",t:"Entraînement libre",d:"Des noms de famille à votre rythme, avec un indice si besoin.",tags:["Sans chrono"],c:""}]
 };
 const ICONS={
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -666,7 +719,7 @@ function setVersion(v,go){
   show("#picker",false);
   if(go){const home=VERS[v].tabs[0][0];if(location.hash==="#"+home)route();else location.hash=home}
 }
-function openPicker(){unlisten();abortRun(true);show("#picker",true);window.scrollTo(0,0)}
+function openPicker(){closeGame();unlisten();abortRun(true);show("#picker",true);window.scrollTo(0,0)}
 document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>setVersion(b.dataset.pick,true));
 $("#vswitch").onclick=openPicker;
 
@@ -680,8 +733,7 @@ function route(){
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+h));
   document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.id===h));
   if(h==="quiz"&&!quiz.started)startQuiz();
-  if(h==="defi"){if(!mic.mode||!MODES[V].some(m=>m.id===mic.mode.id))setMode(MODES[V][0].id);else idle()}
-  else abortRun(true);
+  if(h!=="defi")closeGame();
   if(h!=="epeler")dcStop();
   if(h!=="defi")setFilm(false);
   window.scrollTo({top:0});
@@ -889,10 +941,22 @@ function showBest(){
   const v=store(recKey());$("#best").textContent=(V==="pro"?"Record ":"🏆 ")+(v?v+" pts":"—");
 }
 function buildModes(){
-  $("#modes").innerHTML=MODES[V].map(m=>`<button class="mode ${m.c}" data-m="${m.id}">${m.e?`<span class="e">${m.e}</span>`:""}<span class="n">${m.t}</span><span class="d">${m.d}</span></button>`).join("");
-  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  $("#modes").innerHTML=MODES[V].map(m=>`<button class="mode ${m.c}" data-m="${m.id}">${m.e?`<span class="e">${m.e}</span>`:""}<span class="mbody"><span class="n">${m.t}</span><span class="d">${m.d}</span><span class="tags">${m.tags.map(t=>`<i>${t}</i>`).join("")}</span></span><span class="go">›</span></button>`).join("");
+  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>openGame(b.dataset.m));
   mic.mode=null;
 }
+function openGame(id){
+  const m=MODES[V].find(x=>x.id===id);
+  $("#gTitle").textContent=(m.e?m.e+" ":"")+m.t;$("#gDesc").textContent=m.d;
+  show("#gpage",true);document.body.classList.add("gameopen");$("#gpage").scrollTop=0;
+  setMode(id);
+  if(m.k==="prenom")setTimeout(()=>$("#prenomIn").focus(),100);
+}
+function closeGame(){
+  if(!document.body.classList.contains("gameopen"))return;
+  setFilm(false);abortRun(true);show("#gpage",false);document.body.classList.remove("gameopen");
+}
+$("#gBack").onclick=closeGame;
 function setMode(id){
   abortRun(true);mic.mode=MODES[V].find(m=>m.id===id);mic.pool=shuffle(WORDS[V]);mic.ok=0;mic.streak=0;
   document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("on",b.dataset.m===id));
@@ -1038,7 +1102,21 @@ function savePNG(dl,d,msg){
   },"image/png");
 }
 /* mode tournage */
-function setFilm(on){document.body.classList.toggle("film",on);window.scrollTo(0,0)}
+let camStream=null;
+function setFilm(on){
+  document.body.classList.toggle("film",on);window.scrollTo(0,0);
+  if(on)startCam();else stopCam();
+}
+function startCam(){
+  document.body.classList.add("camoff");$("#camNote").textContent="";
+  const md=navigator.mediaDevices;
+  if(!md||!md.getUserMedia){$("#camNote").textContent="📷 La caméra n'est pas disponible dans ce navigateur.";return}
+  md.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}},audio:false}).then(st=>{
+    if(!document.body.classList.contains("film")){st.getTracks().forEach(t=>t.stop());return}
+    camStream=st;const v=$("#cam");v.srcObject=st;v.play().catch(()=>{});document.body.classList.remove("camoff");
+  }).catch(()=>{$("#camNote").textContent=inFrame?"📷 La caméra est bloquée dans l'aperçu claude.ai. Elle fonctionne dans l'appli installée sur votre téléphone.":"📷 Caméra refusée. Autorisez-la dans les réglages du navigateur, puis réessayez."});
+}
+function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}const v=$("#cam");if(v)v.srcObject=null;document.body.classList.add("camoff")}
 $("#filmBtn").onclick=()=>setFilm(true);
 $("#filmExit").onclick=()=>setFilm(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("film"))setFilm(false)});
