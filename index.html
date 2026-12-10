@@ -357,6 +357,42 @@ body[data-v="kids"] .face.front.c0{background:#ff6b6b}body[data-v="kids"] .face.
 body[data-v="kids"] .face.front.c3{background:#8b7cf6}body[data-v="kids"] .face.front.c4{background:#ff8fc0}body[data-v="kids"] .face.front.c5{background:#ffb02e}
 /* barre d'onglets collée en bas */
 body:not([data-v="pro"]) .nav{left:0;right:0;bottom:0;transform:none;width:100%;border-radius:22px 22px 0 0;padding:8px max(8px,calc(50% - 232px)) calc(8px + env(safe-area-inset-bottom))}
+/* accueil animé */
+.hero{text-align:center;padding-top:6px}
+.flip{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:8px 0 18px;font-weight:800}
+.flip .fl{width:76px;height:76px;border-radius:22px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:44px;align-self:center}
+.flip .fc{font-size:18px;color:var(--muted);font-weight:600}
+.flip .fw{font-size:40px;letter-spacing:-.02em}
+.flip.go .fl,.flip.go .fw{animation:flipin .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes flipin{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.playbig{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:18px 0 10px;padding:22px 20px;border-radius:26px;background:var(--acc);color:var(--acc-ink);box-shadow:0 10px 24px -10px color-mix(in srgb,var(--acc) 70%,transparent);animation:breathe 2.4s ease-in-out infinite}
+body[data-v="kids"] .playbig{box-shadow:0 6px 0 #d9a800}
+.playbig .pb-t{font-size:26px;font-weight:800}
+.playbig .pb-s{font-size:14px;font-weight:600;opacity:.85}
+@keyframes breathe{50%{transform:scale(1.025)}}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.chipst{background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+.fact1{color:var(--muted);font-size:14px;margin-top:16px;min-height:20px}
+/* tout centré (grand public et enfants) */
+body:not([data-v="pro"]) h1,body:not([data-v="pro"]) h2,body:not([data-v="pro"]) .lead,body:not([data-v="pro"]) .kicker,body:not([data-v="pro"]) .muted{text-align:center}
+body:not([data-v="pro"]) .lead{margin-left:auto;margin-right:auto}
+body:not([data-v="pro"]) .mode{flex-direction:column;text-align:center;gap:6px}
+body:not([data-v="pro"]) .mode .tags{justify-content:center}
+body:not([data-v="pro"]) .mode .go{display:none}
+body:not([data-v="pro"]) .ghead{flex-direction:column;align-items:center;text-align:center}
+body:not([data-v="pro"]) .gback{align-self:flex-start}
+.foot{justify-content:center!important}
+/* partage */
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 14px}
+.soc{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}
+.soc.pri{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+body.film .soc{color:#0f1222}
+.vprev{width:100%;max-width:260px;max-height:420px;border-radius:16px;background:#000;display:block;margin:4px auto 0}
+.filmhead>span{white-space:nowrap}
+.recdot{display:none;color:#ff4d4d;font-size:12px;font-weight:800;letter-spacing:.06em;animation:blink 1s steps(2) infinite}
+body.recording .recdot{display:inline}
+@keyframes blink{50%{opacity:.2}}
 body{padding-top:env(safe-area-inset-top)}
 body.film .game{padding-top:calc(70px + env(safe-area-inset-top))}
 body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
@@ -403,22 +439,14 @@ body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
 
   <!-- ===== ACCUEIL GRAND PUBLIC ===== -->
   <section class="view" id="v-accueil">
-    <div class="kicker">L'alphabet international</div>
-    <h1>Épelez votre nom du premier coup.</h1>
-    <p class="lead">Au téléphone, B, P, D, T et V se ressemblent. 26 mots règlent le problème. Il est temps que le monde entier s'y mette.</p>
-    <div class="bubbles">
-      <div class="bub bad"><span class="ic">✕</span>« B comme Bernard ? »</div>
-      <div class="bub good">« B comme Bravo. » <span class="ic">✓</span></div>
-    </div>
-    <div class="stack">
-      <a class="btn pri" href="#defi">⚡ Jouer contre la montre</a>
-      <a class="btn" href="#apprendre">Apprendre les 26 mots</a>
-    </div>
-    <div class="card facts">
-      <h3>Le saviez-vous ?</h3>
-      <div class="fact"><span class="dot">🛫</span><span><b>Né dans l'aviation</b>, il est la norme internationale depuis 1956.</span></div>
-      <div class="fact"><span class="dot">🚓</span><span><b>Police et gendarmerie</b> l'utilisent pour lire une plaque : <span class="plate">EB-609-YC</span> = Echo Bravo 609 Yankee Charlie.</span></div>
-      <div class="fact"><span class="dot">🌍</span><span><b>Compris partout</b> : les mots ont été choisis pour les anglophones, francophones et hispanophones.</span></div>
+    <div class="hero">
+      <div class="flip"><span class="fl" data-fl="L">B</span><span class="fc">comme</span><span class="fw" data-fl="W">Bravo</span></div>
+      <h1>Épelez du premier coup.</h1>
+      <p class="lead">26 mots que personne ne confond.</p>
+      <button class="playbig" data-play="monde"><span class="pb-t">▶ Défi du jour</span><span class="pb-s daily-no"></span></button>
+      <div class="qrow"><button class="btn" data-play="sprint">⚡ Sprint</button><a class="btn" href="#apprendre">🃏 Les 26 mots</a></div>
+      <div class="stats"><span class="chipst st-rec">🏆 —</span><span class="chipst st-streak">🔥 0 jour</span></div>
+      <p class="fact1"></p>
     </div>
   </section>
 
@@ -436,15 +464,10 @@ body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
       <ellipse class="prop" cx="152" cy="58" rx="4" ry="20" fill="#2b2d42"/>
     </svg>
     <h1 class="center">Parle comme un pilote !</h1>
-    <p class="lead center" style="margin-left:auto;margin-right:auto">26 mots magiques pour épeler n'importe quel mot sans jamais te tromper. Les pilotes et les policiers les utilisent tous les jours !</p>
-    <div class="bubbles">
-      <div class="bub bad"><span class="ic">✕</span>« B comme… Bébé ? »</div>
-      <div class="bub good">« B comme Bravo ! » <span class="ic">✓</span></div>
-    </div>
-    <div class="stack">
-      <a class="btn pri" href="#apprendre">🃏 Découvrir les 26 mots</a>
-      <a class="btn" href="#defi">🎮 Jouer</a>
-    </div>
+    <div class="flip"><span class="fl" data-fl="L">B</span><span class="fc">comme</span><span class="fw" data-fl="W">Bravo</span></div>
+    <button class="playbig" data-play="monde"><span class="pb-t">▶ Jouer</span><span class="pb-s daily-no"></span></button>
+    <div class="qrow"><button class="btn" data-play="course">🏁 La course</button><a class="btn" href="#apprendre">🃏 Les mots</a></div>
+    <div class="stats"><span class="chipst st-rec">🏆 —</span><span class="chipst st-streak">🔥 0 jour</span></div>
   </section>
 
   <!-- ===== ACCUEIL PRO ===== -->
@@ -512,8 +535,8 @@ body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
     <h2 class="only-public">Les 26 mots</h2>
     <h2 class="only-kids">Les 26 mots magiques</h2>
     <h2 class="only-pro">Formation : les 26 mots</h2>
-    <p class="muted only-public" style="margin:0">Touchez une carte pour voir l'astuce qui aide à la retenir.</p>
-    <p class="muted only-kids" style="margin:0">Touche une carte pour découvrir son secret !</p>
+    <p class="muted only-public" style="margin:0">Touchez une carte pour l'astuce.</p>
+    <p class="muted only-kids" style="margin:0">Touche une carte !</p>
     <p class="lead only-pro">Prononcez les mots à la française, en articulant. Quand vous les connaissez, validez avec le quiz puis entraînez-vous en conditions réelles.</p>
     <div class="grid" id="grid"></div>
     <div class="stack" style="margin-top:18px">
@@ -529,14 +552,12 @@ body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
     <h2 class="only-kids">On joue !</h2>
     <h2 class="only-pro">Entraînement</h2>
     <p class="lead only-pro">Épelez à voix haute, comme au téléphone. Le micro vérifie chaque lettre.</p>
-    <p class="lead only-public">Choisissez un jeu. Dans chacun, vous épelez des mots à voix haute avec l'alphabet international.</p>
-    <p class="lead only-kids">Choisis un jeu, puis épelle les mots à voix haute !</p>
     <div class="modes" id="modes"></div>
     <div class="gpage hide" id="gpage">
     <div class="ghead"><button class="gback" id="gBack">← Retour</button><div><div class="gt" id="gTitle"></div><div class="gd" id="gDesc"></div></div></div>
     <div class="card game">
       <video id="cam" playsinline muted autoplay></video><div class="shade"></div>
-      <div class="filmhead"><span class="sc-logo">PV</span><span>Papa Victor</span><span class="tag">#DéfiPapaVictor</span><button id="filmExit" aria-label="Quitter le mode tournage">✕</button></div>
+      <div class="filmhead"><span class="sc-logo">PV</span><span>Papa Victor</span><span class="recdot">● REC</span><span class="tag">#DéfiPapaVictor</span><button id="filmExit" aria-label="Quitter le mode tournage">✕</button></div>
       <div class="hud">
         <span class="pill" id="mInfo">Prêt ?</span>
         <span class="chrono" id="chrono">0,0</span>
@@ -615,21 +636,28 @@ const N=[
 ];
 const MAP=Object.fromEntries(N.map(x=>[x[0],x]));
 const WORDS={
-  public:["TENNIS","PIZZA","JUDO","KAYAK","ZEBRE","TAXI","PYJAMA","KIWI","HIBOU","GIRAFE","YAOURT","WAGON","QUICHE","FROMAGE","BAGUETTE","CROISSANT","VELO","JAMBON","BUREAU","XYLOPHONE","DAUPHIN","BOXE","GUICHET","TAMPON","BOUGIE","VOYAGE","JOKER","PIANO","CAFE","LAMPE","QUIZ","BANANE","MOUFLE","TORTUE","SOLEIL","FUSEE","CACTUS","WIFI","VOLCAN","BIJOU","FLAMANT","MAGIE","NUAGE","ROBOT","SUSHI","YOGA"],
-  kids:["CHAT","LOUP","ZOO","KIWI","PIZZA","HIBOU","ZEBRE","JUDO","LAPIN","POMME","VELO","TORTUE","ROBOT","FUSEE","NUAGE","YOYO","KOALA","PANDA","SOLEIL","BISOU","DINO","OURS","FEE","LUNE","TIGRE"],
-  pro:["DUPONT","MARTIN","BERTRAND","LEFEBVRE","GUILLAUME","ROUSSEAU","FONTAINE","MOREAU","PETIT","DUBOIS","BLANCHARD","VASSEUR","PERRIN","BONNET","THIBAULT","DESCHAMPS","CHEVALIER","LEBLANC","MERCIER","WEBER","KOWALSKI","NGUYEN","YILMAZ","BENOIT","DIALLO","FERREIRA","GARCIA","HOARAU","JOUBERT","QUENTIN"]
+  public:["ABRICOT","AVION","BALLON","BAMBOU","BANANE","BISCUIT","BOUGIE","BOXE","CACTUS","CAFE","CAMION","CANARD","CARAMEL","CERISE","CHAPEAU","CHOCOLAT","CITRON","COCO","CROISSANT","DAUPHIN","DINDON","DOMINO","DRAGON","ECLAIR","ESCARGOT","FAKIR","FANFARE","FLAMANT","FOOTBALL","FROMAGE","FUSEE","GALAXIE","GATEAU","GIRAFE","GLACE","GORILLE","GUITARE","HAMAC","HIBOU","HOCKEY","IGLOO","JAGUAR","JAMBON","JOKER","JONGLEUR","JUDO","JUNGLE","KANGOUROU","KARATE","KAYAK","KETCHUP","KIWI","KOALA","LAMPE","LASAGNE","LIMONADE","LOUP","LUTIN","MAGIE","MAMMOUTH","MANGUE","MARMOTTE","MOUFLE","MOUSTACHE","MUFFIN","NINJA","NOUGAT","NUAGE","OCEAN","OLIVE","OMELETTE","ORANGE","OURAGAN","PANDA","PAPRIKA","PARAPLUIE","PERROQUET","PIANO","PINGOUIN","PIRATE","PIZZA","POMPIER","POULPE","PYJAMA","QUICHE","QUIZ","RADIS","RAQUETTE","RENARD","ROBOT","SAFARI","SALADE","SARDINE","SAXOPHONE","SIROP","SOLEIL","SOMBRERO","SUSHI","TACOS","TAMBOUR","TENNIS","TIGRE","TOBOGGAN","TOMATE","TORNADE","TORTUE","TOUCAN","TRAMPOLINE","TULIPE","VAMPIRE","VANILLE","VELO","VIKING","VOLCAN","WAGON","WAPITI","WASABI","WESTERN","WIFI","XYLOPHONE","YACHT","YAOURT","YETI","YOGA","YOYO","ZEBRE","ZIGZAG","ZOMBIE","ZOO"],
+  kids:["CHAT","LOUP","ZOO","KIWI","PIZZA","HIBOU","ZEBRE","JUDO","LAPIN","POMME","VELO","TORTUE","ROBOT","FUSEE","NUAGE","YOYO","KOALA","PANDA","SOLEIL","BISOU","DINO","OURS","FEE","LUNE","TIGRE","CANARD","BALLON","GATEAU","POULE","VACHE","MOUTON","COCHON","FRAISE","CITRON","BATEAU","TRAIN","AVION","LION","SINGE","REQUIN","PIRATE","ROI","REINE","DRAGON","NINJA","GLACE","BONBON","TOMATE","PIANO","TAMBOUR","YETI","KAYAK","HAMAC","IGLOO","JUNGLE","SIRENE","LUTIN","QUILLE","WAGON","XYLO"],
+  pro:["DUPONT","MARTIN","BERTRAND","LEFEBVRE","GUILLAUME","ROUSSEAU","FONTAINE","MOREAU","PETIT","DUBOIS","BLANCHARD","VASSEUR","PERRIN","BONNET","THIBAULT","DESCHAMPS","CHEVALIER","LEBLANC","MERCIER","WEBER","KOWALSKI","NGUYEN","YILMAZ","BENOIT","DIALLO","FERREIRA","GARCIA","HOARAU","JOUBERT","QUENTIN","LAMBERT","FAURE","GIRARD","BONNEFOY","MARCHAND","DUVAL","DENIS","LEMOINE","PICARD","ROLLAND","BARBIER","BRUNET","CARON","DUMONT","FABRE","GAUTHIER","HENRY","JACQUET","LEROUX","MASSON","NOEL","OLIVIER","PERROT","RENAUD","SCHMITT","TESSIER","VIDAL","WAGNER","ZIMMERMANN","BOUCHARD"]
 };
+/* mots vraiment aléatoires : on évite ceux des dernières parties */
+function freshWords(n){
+  const Wl=WORDS[V];let recent=[];try{recent=JSON.parse(store("pv-recent-"+V)||"[]")}catch(e){}
+  let pool=shuffle(Wl.filter(w=>!recent.includes(w)));if(pool.length<n)pool=shuffle(Wl);
+  const out=pool.slice(0,n);recent=[...out,...recent].slice(0,Math.floor(Wl.length*.6));
+  store("pv-recent-"+V,JSON.stringify(recent));return out;
+}
 const MODES={
   public:[
-    {id:"monde",k:"sprint",n:5,world:true,e:"🌍",t:"Défi mondial",d:"Les mêmes 5 mots pour toute la planète aujourd'hui. Comparez votre score avec vos amis.",tags:["Chrono","1 nouveau défi par jour"],c:"c1"},
-    {id:"sprint",k:"sprint",n:5,e:"⚡",t:"Sprint",d:"5 mots tirés au hasard, à enchaîner le plus vite possible. Rejouez autant que vous voulez pour battre votre record.",tags:["Chrono","Illimité"],c:"c0"},
-    {id:"prenom",k:"prenom",e:"🙋",t:"Mon prénom",d:"Tapez votre prénom, ou celui d'un ami, puis épelez-le à toute vitesse. Parfait pour une vidéo.",tags:["Chrono","Défi vidéo"],c:"c4"},
-    {id:"libre",k:"libre",e:"🎯",t:"Entraînement",d:"Des mots au hasard, à votre rythme. Un bouton Indice vous aide si vous bloquez.",tags:["Sans chrono","Avec indices"],c:"c2"}],
+    {id:"monde",k:"sprint",n:5,world:true,e:"🌍",t:"Défi mondial",d:"Les mêmes mots pour toute la planète.",tags:["Chrono","1 par jour"],c:"c1"},
+    {id:"sprint",k:"sprint",n:5,e:"⚡",t:"Sprint",d:"5 mots au hasard, le plus vite possible.",tags:["Chrono","Illimité"],c:"c0"},
+    {id:"prenom",k:"prenom",e:"🙋",t:"Mon prénom",d:"Épelez votre prénom à toute vitesse.",tags:["Chrono","Vidéo"],c:"c4"},
+    {id:"libre",k:"libre",e:"🎯",t:"Entraînement",d:"À votre rythme, avec indices.",tags:["Sans chrono"],c:"c2"}],
   kids:[
-    {id:"monde",k:"sprint",n:3,world:true,e:"🌍",t:"Défi du monde",d:"3 mots, les mêmes pour tous les enfants aujourd'hui. Qui sera le plus rapide ?",tags:["Chrono","1 par jour"],c:"c1"},
-    {id:"course",k:"sprint",n:3,e:"🏁",t:"La course",d:"3 mots rigolos à épeler le plus vite possible. Tu peux rejouer autant que tu veux !",tags:["Chrono"],c:"c0"},
-    {id:"prenom",k:"prenom",e:"🙋",t:"Mon prénom",d:"Écris ton prénom, puis épelle-le à toute vitesse !",tags:["Chrono"],c:"c4"},
-    {id:"libre",k:"libre",e:"🐢",t:"Tranquille",d:"Sans chrono : l'aide est écrite sous chaque lettre.",tags:["Sans chrono","Avec aide"],c:"c2"}],
+    {id:"monde",k:"sprint",n:3,world:true,e:"🌍",t:"Défi du monde",d:"Les mêmes mots pour tous les enfants.",tags:["Chrono","1 par jour"],c:"c1"},
+    {id:"course",k:"sprint",n:3,e:"🏁",t:"La course",d:"3 mots rigolos, vite !",tags:["Chrono"],c:"c0"},
+    {id:"prenom",k:"prenom",e:"🙋",t:"Mon prénom",d:"Épelle ton prénom à toute vitesse !",tags:["Chrono"],c:"c4"},
+    {id:"libre",k:"libre",e:"🐢",t:"Tranquille",d:"L'aide est écrite sous chaque lettre.",tags:["Sans chrono"],c:"c2"}],
   pro:[
     {id:"serie",k:"sprint",n:5,e:"",t:"Série chronométrée",d:"5 noms de famille courants à épeler d'affilée, comme au téléphone.",tags:["Chrono"],c:""},
     {id:"libre",k:"libre",e:"",t:"Entraînement libre",d:"Des noms de famille à votre rythme, avec un indice si besoin.",tags:["Sans chrono"],c:""}]
@@ -675,7 +703,7 @@ const VARIANTS={
  K:["kilo","kilos","qui l'eau","ki lo"],L:["lima","limas","lime","li ma"],M:["mike","maik","maike","mic","mick","mik","mais que","maille","micke"],N:["november","novembre","no vembre"],
  O:["oscar","oscars","os car"],P:["papa","papas","pa pa"],Q:["quebec","kebec","kebek","quebek","que bec"],R:["romeo","romeos","romero","rome o"],
  S:["sierra","siera","ciera","sierras","si erra","si era"],T:["tango","tangos","tant go","tan go","tengo"],U:["uniform","uniforme","uniforms","uniformes"],
- V:["victor","victors","vic tor","victoire"],W:["whiskey","whisky","wisky","ouisky","ouiski","wiski"],X:["xray","x ray","ex ray","x-ray","rayon x","ixe re","ix ray","x re","extra"],
+ V:["victor","victors","vic tor","victoire"],W:["whiskey","whisky","wisky","ouisky","ouiski","wiski","whiskys","whiskies","wiskey","visky","oui ski","ouisqui","huisky","whisk","wesky","wisk"],X:["xray","x ray","ex ray","x-ray","rayon x","ixe re","ix ray","x re","extra"],
  Y:["yankee","yankees","yanki","yankie","yanky","yan ki"],Z:["zulu","zoulou","zoulous","zulus","zou lou"]
 };
 function key(s){
@@ -688,14 +716,16 @@ function sim(a,b){if(!a||!b)return 0;return 1-lev(a,b)/Math.max(a.length,b.lengt
 function bestSim(str,letter){let s=0;for(const v of VK[letter]){const x=sim(str,v);if(x>s)s=x}return s}
 function tokens(text){return norm(text).toLowerCase().replace(/[-,.;:!?]/g," ").split(/\s+/).filter(Boolean)}
 const NOISE=new Set(["et","euh","heu","comme","puis","alors","le","la","un","une","de","and","the","uh","um","ok","oui","non","so","then"]);
-function run(toks,word,pos){
+function run(toks,word,pos,partial){
   let i=0;
   while(i<toks.length&&pos<word.length){
     const exp=word[pos];
     if(NOISE.has(toks[i])&&bestSim(key(toks[i]),exp)<.9){i++;continue}
     let best=0,used=1;
     for(let n=1;n<=3&&i+n<=toks.length;n++){const s=bestSim(key(toks.slice(i,i+n).join("")),exp);if(s>best+.05){best=s;used=n}}
-    if(best>=.6){pos++;i+=used;continue}
+    if(best>=.55){pos++;i+=used;continue}
+    /* pendant que la personne parle : un début de mot suffit (« whis… », « nov… ») */
+    if(partial&&i===toks.length-1){const k=key(toks[i]);if(k.length>=3&&VK[exp].some(v=>v.startsWith(k))){pos++;i++;continue}}
     let other=null,os=0;
     for(const L of Object.keys(VK)){if(L===exp)continue;for(let n=1;n<=2&&i+n<=toks.length;n++){const s=bestSim(key(toks.slice(i,i+n).join("")),L);if(s>os){os=s;other=L}}}
     if(os>=.8)return{pos,wrong:other};
@@ -734,6 +764,7 @@ function route(){
   document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.id===h));
   if(h==="quiz"&&!quiz.started)startQuiz();
   if(h!=="defi")closeGame();
+  if(h==="accueil"||h==="kaccueil")homeRefresh();else clearInterval(flipT);
   if(h!=="epeler")dcStop();
   if(h!=="defi")setFilm(false);
   window.scrollTo({top:0});
@@ -958,7 +989,7 @@ function closeGame(){
 }
 $("#gBack").onclick=closeGame;
 function setMode(id){
-  abortRun(true);mic.mode=MODES[V].find(m=>m.id===id);mic.pool=shuffle(WORDS[V]);mic.ok=0;mic.streak=0;
+  abortRun(true);mic.mode=MODES[V].find(m=>m.id===id);mic.pool=freshWords(20);mic.ok=0;mic.streak=0;
   document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("on",b.dataset.m===id));
   show("#prenomIn",mic.mode.k==="prenom");
   idle();
@@ -992,10 +1023,11 @@ function startRec(){unlisten();$("#micBtn").classList.add("on");$("#heard").text
 function startRun(){
   if(mic.mode.k==="prenom"&&cleanName().length<2){$("#mT").innerHTML=`<span style="color:var(--ko)">${V==="kids"?"Écris d'abord ton prénom.":"Tapez d'abord un prénom."}</span>`;$("#prenomIn").focus();return}
   const W=WORDS[V];
-  mic.queue=mic.mode.world?worldWords(mic.mode.n):mic.mode.k==="sprint"?shuffle(W).slice(0,mic.mode.n):mic.mode.k==="jour"?[dailyWord()]:[cleanName()];
+  mic.queue=mic.mode.world?worldWords(mic.mode.n):mic.mode.k==="sprint"?freshWords(mic.mode.n):mic.mode.k==="jour"?[dailyWord()]:[cleanName()];
   mic.total=mic.queue.length;mic.count=0;mic.errors=0;mic.done=true;mic.words=[...mic.queue];mic.letters=mic.queue.join("").length;mic.wordErr=mic.queue.map(()=>0);
   show("#startZone",false);show("#resBox",false);show("#abortBtn",true);$("#mT").textContent="";$("#slots").innerHTML="";
   ensureInput();
+  VR.result=null;if(document.body.classList.contains("film"))recStart();
   const w=$("#mWord");w.className="target cd";let n=3;w.textContent=n;
   clearInterval(mic.cdTimer);
   mic.cdTimer=setInterval(()=>{n--;if(n>0){w.textContent=n}else{clearInterval(mic.cdTimer);go()}},650);
@@ -1006,7 +1038,7 @@ function go(){
   nextWord();
 }
 function nextWord(){
-  if(mic.mode.k==="libre"){if(!mic.pool.length)mic.pool=shuffle(WORDS[V]);mic.word=mic.pool.pop();mic.count++;$("#mInfo").textContent=(V==="pro"?"Nom ":"Mot ")+mic.count}
+  if(mic.mode.k==="libre"){if(!mic.pool.length)mic.pool=freshWords(20);mic.word=mic.pool.pop();mic.count++;$("#mInfo").textContent=(V==="pro"?"Nom ":"Mot ")+mic.count}
   else{if(!mic.queue.length)return finishRun();mic.word=mic.queue.shift();mic.count++;$("#mInfo").textContent=mic.total>1?`${mic.count}/${mic.total}`:"Go !"}
   mic.pos=0;mic.err=null;mic.done=false;
   const w=$("#mWord");w.className="target";w.textContent=mic.word;
@@ -1014,6 +1046,7 @@ function nextWord(){
   renderSlots(0,V==="kids"&&mic.mode.k==="libre");
 }
 function renderSlots(tentative,hint){
+  mic.tent=tentative;
   const s=$("#slots");s.innerHTML="";
   [...mic.word].forEach((c,i)=>{
     const d=document.createElement("div");d.className="lt";let w="";
@@ -1062,24 +1095,32 @@ function finishRun(){
       <div class="sc-tag">#DéfiPapaVictor</div>
     </div>
     ${isRec?`<div class="rec">${recTxt}</div>`:`<div class="muted">Record : ${prev} pts</div>`}
-    <p class="sc-help" style="margin-top:10px">Score = lettres épelées par minute, avec 2 s de pénalité par faute.</p>
-    <div class="share"></div>
-    <div class="stack"><button class="btn pri" id="againBtn">↻ ${V==="kids"?"Rejouer":"Recommencer"}</button><button class="btn" id="copyBtn">${V==="pro"?"Copier le résultat":"Copier pour défier un ami"}</button><button class="btn hide" id="pngBtn">📸 Enregistrer l'image du score</button></div>
+    <p class="sc-help" style="margin-top:10px">Score = lettres par minute (−2 s par faute)</p>
+    <div id="vidBox">${VR.rec?'<p class="muted">⏺ Vidéo en préparation…</p>':""}</div>
+    ${V==="pro"?"":`<div class="social">
+      <button class="soc pri" data-s="native">📤 Partager</button>
+      <button class="soc" data-s="insta">Instagram</button><button class="soc" data-s="tiktok">TikTok</button><button class="soc" data-s="snap">Snapchat</button>
+      <button class="soc" data-s="wa">WhatsApp</button><button class="soc" data-s="x">X</button><button class="soc" data-s="fb">Facebook</button><button class="soc" data-s="tg">Telegram</button>
+    </div>`}
+    <div class="stack"><button class="btn pri" id="againBtn">↻ ${V==="kids"?"Rejouer":"Recommencer"}</button><button class="btn" id="copyBtn">${V==="pro"?"Copier le résultat":"Copier le texte"}</button><button class="btn no-pro" id="pngBtn">📸 Image du score</button></div>
     <div id="copied" class="muted" style="font-size:13px;margin-top:8px;min-height:18px"></div>`;
   $("#resBox .sc-mode").textContent=label;
   $("#resBox .sc-words").textContent=words;
-  $("#resBox .share").textContent=share;$("#resBox .share").style.whiteSpace="pre-line";
+  lastShare=share+(APP_URL&&V!=="pro"?"\n"+APP_URL:"");lastCard={label,pts,time,ft,sq,words};
+  VR.result={label,pts,time,ft,marks:mic.wordErr};
+  if(VR.rec)VR.stopT=setTimeout(()=>recStop(false),2600);
+  document.querySelectorAll("#resBox .soc").forEach(b=>b.onclick=()=>shareTo(b.dataset.s,$("#copied")));
+  saveStats(pts);
   show("#resBox",true);showBest();hop();
   $("#againBtn").onclick=()=>{idle();startRun()};
-  $("#copyBtn").onclick=()=>copyText(share,$("#copied"));
-  getDownloads().then(dl=>{if(!dl||V==="pro")return;show("#pngBtn",true);
-    $("#pngBtn").onclick=()=>savePNG(dl,{label,pts,time,ft,sq,words},$("#copied"))});
+  $("#copyBtn").onclick=()=>copyText(lastShare,$("#copied"));
+  $("#pngBtn").onclick=async()=>saveFile(await makeCardBlob(lastCard),"papa-victor-score.png",$("#copied"));
 }
 /* image de la carte de score (format portrait réseaux sociaux) */
 let _dl;
 function getDownloads(){if(_dl!==undefined)return _dl;try{_dl=(window.claude&&claude.use)?Promise.resolve(claude.use("downloads")).catch(()=>null):Promise.resolve(null)}catch(e){_dl=Promise.resolve(null)}return _dl}
 function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
-function savePNG(dl,d,msg){
+function drawCard(d){
   const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
   const font=getComputedStyle(document.body).fontFamily;
   const g=x.createLinearGradient(0,0,W*.6,H);
@@ -1096,22 +1137,125 @@ function savePNG(dl,d,msg){
   if(d.words){x.font=`600 38px ${font}`;x.fillStyle="#ffffffaa";x.fillText(d.words.length>48?d.words.slice(0,46)+"…":d.words,80,1060)}
   x.fillStyle="#ffd23f";x.font=`800 62px ${font}`;x.fillText("#DéfiPapaVictor",80,1220);
   x.fillStyle="#ffffffaa";x.font=`600 34px ${font}`;x.fillText("L'alphabet international, contre la montre",80,1280);
-  c.toBlob(async blob=>{
-    try{await dl.save({filename:"papa-victor-score.png",data:blob});msg.textContent="Image enregistrée ✓"}
-    catch(e){msg.textContent=e&&e.code==="declined"?"Enregistrement annulé.":"Impossible d'enregistrer l'image ici."}
-  },"image/png");
+  return c;
 }
+const makeCardBlob=d=>new Promise(r=>drawCard(d).toBlob(r,"image/png"));
+/* ===== Enregistrement vidéo du mode tournage (caméra + jeu + score) ===== */
+const VR={rec:null,chunks:[],raf:0,canvas:null,ctx:null,blob:null,ext:"",result:null,stopT:0,discard:false};
+const APP_URL=(location.protocol.startsWith("http")&&!/claude\.ai/.test(location.host))?location.href.split("#")[0]:"";
+function pickMime(){if(!window.MediaRecorder)return null;for(const m of["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"])if(MediaRecorder.isTypeSupported(m))return m;return""}
+function recStart(){
+  if(!document.body.classList.contains("film"))return;
+  const mime=pickMime();if(mime===null)return;
+  recStop(true);
+  VR.blob=null;VR.result=null;VR.chunks=[];VR.discard=false;
+  const c=VR.canvas||(VR.canvas=document.createElement("canvas"));c.width=720;c.height=1280;VR.ctx=c.getContext("2d");
+  const st=c.captureStream(30);
+  if(camStream)camStream.getAudioTracks().forEach(t=>st.addTrack(t));
+  try{VR.rec=mime?new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:4e6}):new MediaRecorder(st)}catch(e){VR.rec=null;return}
+  VR.ext=(VR.rec.mimeType||mime).includes("mp4")?"mp4":"webm";
+  VR.rec.ondataavailable=e=>{if(e.data&&e.data.size)VR.chunks.push(e.data)};
+  VR.rec.onstop=()=>{cancelAnimationFrame(VR.raf);if(VR.discard)return;VR.blob=new Blob(VR.chunks,{type:VR.ext==="mp4"?"video/mp4":"video/webm"});videoReady()};
+  VR.rec.start(250);document.body.classList.add("recording");
+  const loop=()=>{drawFrame();VR.raf=requestAnimationFrame(loop)};loop();
+}
+function recStop(discard){
+  clearTimeout(VR.stopT);document.body.classList.remove("recording");
+  if(VR.rec&&VR.rec.state!=="inactive"){VR.discard=!!discard;try{VR.rec.stop()}catch(e){}}
+  VR.rec=null;
+}
+function rrect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function drawFrame(){
+  const x=VR.ctx,W=720,H=1280,font=getComputedStyle(document.body).fontFamily,v=$("#cam");
+  if(camStream&&v.videoWidth){
+    const s=Math.max(W/v.videoWidth,H/v.videoHeight),dw=v.videoWidth*s,dh=v.videoHeight*s;
+    x.save();x.translate(W,0);x.scale(-1,1);x.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);x.restore();
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(15,18,34,.8)");g.addColorStop(.35,"rgba(15,18,34,.3)");g.addColorStop(.7,"rgba(15,18,34,.45)");g.addColorStop(1,"rgba(15,18,34,.85)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  }else{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#3d5afe");g.addColorStop(.55,"#1b1f5e");g.addColorStop(1,"#0f1222");x.fillStyle=g;x.fillRect(0,0,W,H)}
+  x.textBaseline="middle";
+  x.fillStyle="#ffd23f";rrect(x,36,44,64,64,18);x.fill();
+  x.fillStyle="#0f1222";x.font=`800 28px ${font}`;x.textAlign="center";x.fillText("PV",68,77);
+  x.fillStyle="#fff";x.textAlign="left";x.font=`800 32px ${font}`;x.fillText("Papa Victor",116,77);
+  x.fillStyle="#ffd23f";x.textAlign="right";x.font=`800 26px ${font}`;x.fillText("#DéfiPapaVictor",W-36,77);
+  x.textAlign="center";
+  const R=VR.result;
+  if(R){
+    x.fillStyle="rgba(15,18,34,.72)";rrect(x,60,330,600,560,36);x.fill();
+    x.fillStyle="#ffffffcc";x.font=`700 30px ${font}`;x.fillText(R.label,W/2,400);
+    x.fillStyle="#fff";x.font=`800 190px ${font}`;x.fillText(String(R.pts),W/2,560);
+    x.fillStyle="#ffffffcc";x.font=`700 34px ${font}`;x.fillText("points",W/2,680);
+    x.fillStyle="#fff";x.font=`700 36px ${font}`;x.fillText("⏱ "+R.time+(R.ft?"  ·  "+R.ft:"  ·  sans faute"),W/2,750);
+    const n=R.marks.length,sz=48,gp=14,sx=W/2-(n*sz+(n-1)*gp)/2;
+    R.marks.forEach((e,i)=>{x.fillStyle=e?"#f04438":"#12b76a";rrect(x,sx+i*(sz+gp),800,sz,sz,10);x.fill()});
+  }else{
+    const ch=$("#chrono").textContent,run=$("#chrono").classList.contains("run");
+    x.fillStyle=run?"#ffd23f":"#fff";rrect(x,W/2-150,210,300,110,55);x.fill();
+    x.fillStyle="#0f1222";x.font=`800 72px ${font}`;x.fillText(ch,W/2,267);
+    const mw=$("#mWord"),cd=mw.classList.contains("cd"),wtxt=mw.classList.contains("hide")?"":mw.textContent;
+    x.fillStyle=cd?"#ffd23f":"#fff";x.font=cd?`800 260px ${font}`:`800 ${wtxt.length>8?84:110}px ${font}`;x.fillText(wtxt,W/2,cd?560:470);
+    if(!cd&&mic.word){
+      const w=mic.word,per=Math.min(w.length,6),sz=88,gp=12,rows=Math.ceil(w.length/per);
+      [...w].forEach((c,i)=>{
+        const r=Math.floor(i/per),inRow=Math.min(per,w.length-r*per),col=i-r*per;
+        const X=W/2-(inRow*sz+(inRow-1)*gp)/2+col*(sz+gp),Y=580+r*(sz+56);
+        const ok=i<mic.pos||i<(mic.tent||0),ko=i===mic.pos&&mic.err;
+        x.fillStyle=ok?"#12b76a":ko?"#f04438":"rgba(255,255,255,.16)";rrect(x,X,Y,sz,sz,18);x.fill();
+        x.fillStyle="#fff";x.font=`800 44px ${font}`;x.fillText(c,X+sz/2,Y+sz/2+2);
+        if(ok){x.font=`700 17px ${font}`;x.fillStyle="#9ff0c8";x.fillText(MAP[c][1],X+sz/2,Y+sz+20)}
+      });
+    }
+  }
+  x.fillStyle="#ffffffb0";x.font=`600 24px ${font}`;x.fillText("L'alphabet international, contre la montre",W/2,H-60);
+}
+function videoReady(){
+  const box=$("#vidBox");if(!box||!VR.blob)return;
+  const url=URL.createObjectURL(VR.blob);
+  box.innerHTML=`<video src="${url}" controls playsinline muted class="vprev"></video><div class="row center" style="justify-content:center;margin-top:8px"><button class="btn sm pri" id="vShare">📤 Partager la vidéo</button><button class="btn sm" id="vSave">💾 Enregistrer</button></div>`;
+  $("#vShare").onclick=()=>shareFile(VR.blob,"papa-victor."+VR.ext,lastShare,$("#copied"));
+  $("#vSave").onclick=()=>saveFile(VR.blob,"papa-victor."+VR.ext,$("#copied"));
+}
+/* ===== Partage ===== */
+let lastShare="",lastCard=null;
+async function shareFile(blob,name,text,msg){
+  try{
+    const f=new File([blob],name,{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return true}
+  }catch(e){if(e&&e.name==="AbortError")return true}
+  msg.textContent="Le partage direct marche sur téléphone. Ici, enregistrez le fichier puis publiez-le depuis l'appli.";
+  return false;
+}
+async function saveFile(blob,name,msg){
+  if(!inFrame){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent="Fichier enregistré ✓";return}
+  const dl=await getDownloads();
+  if(!dl){msg.textContent="Enregistrement impossible ici.";return}
+  try{await dl.save({filename:name,data:blob});msg.textContent="Fichier enregistré ✓"}catch(e){msg.textContent=e&&e.code==="declined"?"Enregistrement annulé.":"Enregistrement impossible ici."}
+}
+async function shareTo(where,msg){
+  const text=lastShare,u=encodeURIComponent(APP_URL||""),t=encodeURIComponent(text);
+  if(where==="wa")return open1(`https://wa.me/?text=${t}`);
+  if(where==="x")return open1(`https://twitter.com/intent/tweet?text=${t}`);
+  if(where==="tg")return open1(`https://t.me/share/url?url=${u}&text=${t}`);
+  if(where==="fb"){if(!APP_URL){msg.textContent="Facebook a besoin de l'adresse publique de l'appli (version GitHub).";return}return open1(`https://www.facebook.com/sharer/sharer.php?u=${u}`)}
+  // Instagram, TikTok, Snapchat et partage natif : on passe par le partage du téléphone avec la vidéo ou l'image
+  try{await navigator.clipboard.writeText(text)}catch(e){}
+  const blob=VR.blob||await makeCardBlob(lastCard),name=VR.blob?"papa-victor."+VR.ext:"papa-victor-score.png";
+  const ok=await shareFile(blob,name,text,msg);
+  if(ok&&where!=="native")msg.textContent=`Légende copiée ✓ Choisissez ${where==="insta"?"Instagram":where==="tiktok"?"TikTok":"Snapchat"} dans la liste.`;
+}
+function open1(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+
 /* mode tournage */
 let camStream=null;
 function setFilm(on){
   document.body.classList.toggle("film",on);window.scrollTo(0,0);
-  if(on)startCam();else stopCam();
+  if(on)startCam();else{recStop(true);stopCam()}
 }
 function startCam(){
   document.body.classList.add("camoff");$("#camNote").textContent="";
   const md=navigator.mediaDevices;
   if(!md||!md.getUserMedia){$("#camNote").textContent="📷 La caméra n'est pas disponible dans ce navigateur.";return}
-  md.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}},audio:false}).then(st=>{
+  const vid={facingMode:"user",width:{ideal:720},height:{ideal:1280}};
+  md.getUserMedia({video:vid,audio:{echoCancellation:true,noiseSuppression:true}}).catch(()=>md.getUserMedia({video:vid,audio:false})).then(st=>{
     if(!document.body.classList.contains("film")){st.getTracks().forEach(t=>t.stop());return}
     camStream=st;const v=$("#cam");v.srcObject=st;v.play().catch(()=>{});document.body.classList.remove("camoff");
   }).catch(()=>{$("#camNote").textContent=inFrame?"📷 La caméra est bloquée dans l'aperçu claude.ai. Elle fonctionne dans l'appli installée sur votre téléphone.":"📷 Caméra refusée. Autorisez-la dans les réglages du navigateur, puis réessayez."});
@@ -1120,7 +1264,7 @@ function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camS
 $("#filmBtn").onclick=()=>setFilm(true);
 $("#filmExit").onclick=()=>setFilm(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("film"))setFilm(false)});
-function abortRun(silent){clearInterval(mic.cdTimer);mic.running=false;cancelAnimationFrame(mic.raf);mic.done=true;if(L.h&&L.h.tag==="game")unlisten();if(!silent&&mic.mode)idle()}
+function abortRun(silent){if(!VR.result)recStop(true);clearInterval(mic.cdTimer);mic.running=false;cancelAnimationFrame(mic.raf);mic.done=true;if(L.h&&L.h.tag==="game")unlisten();if(!silent&&mic.mode)idle()}
 function startLibre(){mic.count=0;show("#libreBtns",true);ensureInput();nextWord();showBest()}
 function commit(alts){
   if(mic.done)return;
@@ -1136,7 +1280,7 @@ function commit(alts){
 }
 function preview(text){
   if(mic.done)return;
-  const r=run(tokens(text),mic.word,mic.pos);
+  const r=run(tokens(text),mic.word,mic.pos,true);
   if(r.pos>=mic.word.length){mic.pos=r.pos;return win()}
   renderSlots(r.pos,V==="kids"&&mic.mode.k==="libre");
 }
@@ -1155,6 +1299,31 @@ $("#prenomIn").onkeydown=e=>{if(e.key==="Enter")startRun()};
 $("#abortBtn").onclick=()=>abortRun(false);
 $("#mHint").onclick=()=>{renderSlots(0,true);mic.hadErr=true;mic.streak=0;showBest()};
 $("#mNext").onclick=()=>{mic.streak=0;showBest();nextWord()};
+
+/* ================= Accueil animé ================= */
+const FACTS=["🛫 Norme internationale depuis 1956.","🚓 La police lit les plaques comme ça : Echo Bravo 609…","🌍 Compris en français, en anglais et en espagnol.","📞 Fini les « B comme Bernard ? »"];
+let flipT=0,factI=0;
+function flipTick(){
+  const x=N[Math.random()*26|0];
+  document.querySelectorAll(".flip").forEach(f=>{f.classList.remove("go");void f.offsetWidth;f.classList.add("go");f.querySelector(".fl").textContent=x[0];f.querySelector(".fw").textContent=x[1]});
+  factI=(factI+1)%FACTS.length;document.querySelectorAll(".fact1").forEach(e=>e.textContent=FACTS[factI]);
+}
+function homeRefresh(){
+  document.querySelectorAll(".daily-no").forEach(e=>e.textContent=(V==="kids"?"Défi du monde":"Défi")+" n°"+worldNo());
+  const best=store("pv-best-"+V),st=JSON.parse(store("pv-streak")||'{"last":"","n":0}');
+  const alive=st.last===today()||st.last===dayStr(new Date(Date.now()-864e5));
+  document.querySelectorAll(".st-rec").forEach(e=>e.textContent="🏆 "+(best?best+" pts":"—"));
+  document.querySelectorAll(".st-streak").forEach(e=>e.textContent="🔥 "+(alive?st.n:0)+((alive?st.n:0)>1?" jours":" jour"));
+  clearInterval(flipT);flipTick();flipT=setInterval(flipTick,1800);
+}
+function dayStr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function saveStats(pts){
+  const b=+store("pv-best-"+V)||0;if(pts>b)store("pv-best-"+V,pts);
+  const st=JSON.parse(store("pv-streak")||'{"last":"","n":0}'),t=today();
+  if(st.last!==t){st.n=st.last===dayStr(new Date(Date.now()-864e5))?st.n+1:1;st.last=t;store("pv-streak",JSON.stringify(st))}
+}
+function goPlay(id){if(location.hash!=="#defi")location.hash="defi";setTimeout(()=>openGame(id),40)}
+document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>goPlay(b.dataset.play));
 
 /* ================= Démarrage ================= */
 (function(){
