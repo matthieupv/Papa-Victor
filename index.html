@@ -191,15 +191,16 @@ body:not([data-v="pro"]) .game{max-width:none}
 body[data-v="pro"] .chrono{border-radius:6px;font-size:26px;background:var(--acc)}
 .chrono.run{background:var(--acc2)}
 body[data-v="pro"] .chrono.run{background:#c0362c}
-.target{font-size:50px;font-weight:800;text-align:center;letter-spacing:.06em;margin:20px 0 14px;line-height:1;word-break:break-all}
+.target{font-size:min(50px,calc(104vw / var(--len,6)));font-weight:800;text-align:center;letter-spacing:.04em;margin:20px 0 14px;line-height:1;white-space:nowrap}
 .target.ghost{color:#c9cfdc}
 .target.cd{font-size:104px;color:var(--acc2)}
-.letters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
-.lt{width:60px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.lt .c{width:50px;height:50px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:23px;font-weight:800;transition:background .12s,transform .12s}
+.letters{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(3px,1.2vw,8px);margin-bottom:16px;container-type:inline-size;width:100%}
+.lt{flex:0 1 60px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.lt .c{width:min(50px,100%);aspect-ratio:1;height:auto;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:23px;font-weight:800;transition:background .12s,transform .12s}
 body[data-v="kids"] .lt .c{border-radius:50%}
-body[data-v="pro"] .lt .c{border-radius:6px;border:1px solid var(--line);background:#fff;width:44px;height:44px;font-size:20px}
-.lt .w{font-size:11px;color:var(--muted);min-height:14px;font-weight:600;text-align:center}
+body[data-v="pro"] .lt .c{border-radius:6px;border:1px solid var(--line);background:#fff;width:min(44px,100%);font-size:min(20px,calc(100cqw / var(--n,6) * .45))}
+.lt .w{font-size:clamp(7px,calc(100cqw / var(--n,6) / 7.4),11px);color:var(--muted);min-height:14px;font-weight:600;text-align:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip}
+.lt .c{font-size:min(23px,calc(100cqw / var(--n,6) * .5))}
 .lt.ok .c{background:var(--ok);color:#fff;transform:scale(1.05);border-color:var(--ok)}
 .lt.ok .w{color:var(--ok)}
 .lt.ko .c{background:var(--ko);color:#fff;animation:shake .4s;border-color:var(--ko)}
@@ -303,12 +304,12 @@ body.film .hud{justify-content:center;gap:12px}
 body.film .pill{background:#ffffff1f;color:#fff}
 body.film .chrono{font-size:60px;background:#fff;color:#0f1222;padding:6px 26px;border-radius:999px}
 body.film .chrono.run{background:#ffd23f;color:#0f1222}
-body.film .target{font-size:clamp(48px,13vw,120px);color:#fff}
+body.film .target{font-size:min(120px,calc(112vw / var(--len,6)));color:#fff}
 body.film .target.ghost{color:#ffffff55}
 body.film .target.cd{color:#ffd23f;font-size:clamp(120px,30vw,260px)}
-body.film .lt{width:74px}
-body.film .lt .c{width:62px;height:62px;font-size:28px;background:#ffffff1f;color:#fff;border-color:transparent}
-body.film .lt .w{color:#ffffffb0;font-size:13px}
+body.film .lt{flex-basis:74px}
+body.film .lt .c{width:min(62px,100%);font-size:min(28px,calc(100cqw / var(--n,6) * .5));background:#ffffff1f;color:#fff;border-color:transparent}
+body.film .lt .w{color:#ffffffb0;font-size:clamp(7px,calc(100cqw / var(--n,6) / 7.2),13px)}
 body.film .lt.ok .c{background:#12b76a}
 body.film .lt.ok .w{color:#7ef0b5}
 body.film .lt.ko .c{background:#f04438}
@@ -393,9 +394,7 @@ body.film .soc{color:#0f1222}
 .recdot{display:none;color:#ff4d4d;font-size:12px;font-weight:800;letter-spacing:.06em;animation:blink 1s steps(2) infinite}
 body.recording .recdot{display:inline}
 @keyframes blink{50%{opacity:.2}}
-body{padding-top:env(safe-area-inset-top)}
-body.film .game{padding-top:calc(70px + env(safe-area-inset-top))}
-body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
+body{padding-top:env(safe-area-inset-top)}body.film .game{padding-top:calc(70px + env(safe-area-inset-top))}body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
 </style>
 </head>
 <body data-v="public">
@@ -443,8 +442,8 @@ body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
       <div class="flip"><span class="fl" data-fl="L">B</span><span class="fc">comme</span><span class="fw" data-fl="W">Bravo</span></div>
       <h1>Épelez du premier coup.</h1>
       <p class="lead">26 mots que personne ne confond.</p>
-      <button class="playbig" data-play="monde"><span class="pb-t">▶ Défi du jour</span><span class="pb-s daily-no"></span></button>
-      <div class="qrow"><button class="btn" data-play="sprint">⚡ Sprint</button><a class="btn" href="#apprendre">🃏 Les 26 mots</a></div>
+      <button class="playbig" data-play="sprint"><span class="pb-t">▶ Jouer</span><span class="pb-s">5 mots au hasard</span></button>
+      <div class="qrow"><button class="btn" data-play="monde">🌍 Défi du jour</button><a class="btn" href="#apprendre">🃏 Les 26 mots</a></div>
       <div class="stats"><span class="chipst st-rec">🏆 —</span><span class="chipst st-streak">🔥 0 jour</span></div>
       <p class="fact1"></p>
     </div>
@@ -465,8 +464,8 @@ body.film .filmhead{top:calc(16px + env(safe-area-inset-top))}
     </svg>
     <h1 class="center">Parle comme un pilote !</h1>
     <div class="flip"><span class="fl" data-fl="L">B</span><span class="fc">comme</span><span class="fw" data-fl="W">Bravo</span></div>
-    <button class="playbig" data-play="monde"><span class="pb-t">▶ Jouer</span><span class="pb-s daily-no"></span></button>
-    <div class="qrow"><button class="btn" data-play="course">🏁 La course</button><a class="btn" href="#apprendre">🃏 Les mots</a></div>
+    <button class="playbig" data-play="course"><span class="pb-t">▶ Jouer</span><span class="pb-s">3 mots au hasard</span></button>
+    <div class="qrow"><button class="btn" data-play="monde">🌍 Défi du jour</button><a class="btn" href="#apprendre">🃏 Les mots</a></div>
     <div class="stats"><span class="chipst st-rec">🏆 —</span><span class="chipst st-streak">🔥 0 jour</span></div>
   </section>
 
@@ -636,9 +635,9 @@ const N=[
 ];
 const MAP=Object.fromEntries(N.map(x=>[x[0],x]));
 const WORDS={
-  public:["ABRICOT","AVION","BALLON","BAMBOU","BANANE","BISCUIT","BOUGIE","BOXE","CACTUS","CAFE","CAMION","CANARD","CARAMEL","CERISE","CHAPEAU","CHOCOLAT","CITRON","COCO","CROISSANT","DAUPHIN","DINDON","DOMINO","DRAGON","ECLAIR","ESCARGOT","FAKIR","FANFARE","FLAMANT","FOOTBALL","FROMAGE","FUSEE","GALAXIE","GATEAU","GIRAFE","GLACE","GORILLE","GUITARE","HAMAC","HIBOU","HOCKEY","IGLOO","JAGUAR","JAMBON","JOKER","JONGLEUR","JUDO","JUNGLE","KANGOUROU","KARATE","KAYAK","KETCHUP","KIWI","KOALA","LAMPE","LASAGNE","LIMONADE","LOUP","LUTIN","MAGIE","MAMMOUTH","MANGUE","MARMOTTE","MOUFLE","MOUSTACHE","MUFFIN","NINJA","NOUGAT","NUAGE","OCEAN","OLIVE","OMELETTE","ORANGE","OURAGAN","PANDA","PAPRIKA","PARAPLUIE","PERROQUET","PIANO","PINGOUIN","PIRATE","PIZZA","POMPIER","POULPE","PYJAMA","QUICHE","QUIZ","RADIS","RAQUETTE","RENARD","ROBOT","SAFARI","SALADE","SARDINE","SAXOPHONE","SIROP","SOLEIL","SOMBRERO","SUSHI","TACOS","TAMBOUR","TENNIS","TIGRE","TOBOGGAN","TOMATE","TORNADE","TORTUE","TOUCAN","TRAMPOLINE","TULIPE","VAMPIRE","VANILLE","VELO","VIKING","VOLCAN","WAGON","WAPITI","WASABI","WESTERN","WIFI","XYLOPHONE","YACHT","YAOURT","YETI","YOGA","YOYO","ZEBRE","ZIGZAG","ZOMBIE","ZOO"],
-  kids:["CHAT","LOUP","ZOO","KIWI","PIZZA","HIBOU","ZEBRE","JUDO","LAPIN","POMME","VELO","TORTUE","ROBOT","FUSEE","NUAGE","YOYO","KOALA","PANDA","SOLEIL","BISOU","DINO","OURS","FEE","LUNE","TIGRE","CANARD","BALLON","GATEAU","POULE","VACHE","MOUTON","COCHON","FRAISE","CITRON","BATEAU","TRAIN","AVION","LION","SINGE","REQUIN","PIRATE","ROI","REINE","DRAGON","NINJA","GLACE","BONBON","TOMATE","PIANO","TAMBOUR","YETI","KAYAK","HAMAC","IGLOO","JUNGLE","SIRENE","LUTIN","QUILLE","WAGON","XYLO"],
-  pro:["DUPONT","MARTIN","BERTRAND","LEFEBVRE","GUILLAUME","ROUSSEAU","FONTAINE","MOREAU","PETIT","DUBOIS","BLANCHARD","VASSEUR","PERRIN","BONNET","THIBAULT","DESCHAMPS","CHEVALIER","LEBLANC","MERCIER","WEBER","KOWALSKI","NGUYEN","YILMAZ","BENOIT","DIALLO","FERREIRA","GARCIA","HOARAU","JOUBERT","QUENTIN","LAMBERT","FAURE","GIRARD","BONNEFOY","MARCHAND","DUVAL","DENIS","LEMOINE","PICARD","ROLLAND","BARBIER","BRUNET","CARON","DUMONT","FABRE","GAUTHIER","HENRY","JACQUET","LEROUX","MASSON","NOEL","OLIVIER","PERROT","RENAUD","SCHMITT","TESSIER","VIDAL","WAGNER","ZIMMERMANN","BOUCHARD"]
+  public:["ABRICOT","AVION","BALLON","BAMBOU","BANANE","BISCUIT","BOUGIE","BOXE","CACTUS","CAFE","CAMION","CANARD","CARAMEL","CERISE","CHAPEAU","CHOCOLAT","CITRON","COCO","CROISSANT","DAUPHIN","DINDON","DOMINO","DRAGON","ECLAIR","ESCARGOT","FAKIR","FANFARE","FLAMANT","FOOTBALL","FROMAGE","FUSEE","GALAXIE","GATEAU","GIRAFE","GLACE","GORILLE","GUITARE","HAMAC","HIBOU","HOCKEY","IGLOO","JAGUAR","JAMBON","JOKER","JONGLEUR","JUDO","JUNGLE","KANGOUROU","KARATE","KAYAK","KETCHUP","KIWI","KOALA","LAMPE","LASAGNE","LIMONADE","LOUP","LUTIN","MAGIE","MAMMOUTH","MANGUE","MARMOTTE","MOUFLE","MOUSTACHE","MUFFIN","NINJA","NOUGAT","NUAGE","OCEAN","OLIVE","OMELETTE","ORANGE","OURAGAN","PANDA","PAPRIKA","PARAPLUIE","PERROQUET","PIANO","PINGOUIN","PIRATE","PIZZA","POMPIER","POULPE","PYJAMA","QUICHE","QUIZ","RADIS","RAQUETTE","RENARD","ROBOT","SAFARI","SALADE","SARDINE","SAXOPHONE","SIROP","SOLEIL","SOMBRERO","SUSHI","TACOS","TAMBOUR","TENNIS","TIGRE","TOBOGGAN","TOMATE","TORNADE","TORTUE","TOUCAN","TRAMPOLINE","TULIPE","VAMPIRE","VANILLE","VELO","VIKING","VOLCAN","WAGON","WAPITI","WASABI","WESTERN","WIFI","XYLOPHONE","YACHT","YAOURT","YETI","YOGA","YOYO","ZEBRE","ZIGZAG","ZOMBIE","ZOO","ACROBATE","ALLIGATOR","ANANAS","ANCHOIS","ARAIGNEE","ASTRONAUTE","AUBERGINE","AVOCAT","BADMINTON","BAGUETTE","BALEINE","BANJO","BARBECUE","BASKET","BISON","BOOMERANG","BOWLING","BRIOCHE","BROCOLI","BUFFLE","CACAHUETE","CAMELEON","CAMPING","CANOE","CAPITAINE","CAROTTE","CASTOR","CAVIAR","CHAMEAU","CHATEAU","CHEVAL","CHIHUAHUA","CIRQUE","CLOWN","COBRA","COCKTAIL","COMETE","CONCOMBRE","CORNICHON","COWBOY","CRABE","CREPE","CROCODILE","CYCLONE","DENTISTE","DETECTIVE","DISCO","DOUDOU","DROMADAIRE","ECUREUIL","ELEPHANT","EMOJI","ESPION","EXPRESSO","FALAFEL","FANTOME","FARFALLE","FENOUIL","FLIPPER","FONDUE","FRAMBOISE","FRITES","GAUFRE","GECKO","GEYSER","GINGEMBRE","GLADIATEUR","GOLF","GONDOLE","GORGONZOLA","GRENOUILLE","GRIZZLY","GUACAMOLE","HAMSTER","HARICOT","HARPE","HERISSON","HOMARD","HOULA","HYENE","ICEBERG","IGUANE","JACUZZI","JASMIN","JOGGING","JUKEBOX","KAKI","KARAOKE","KEBAB","KIMONO","LAMA","LASER","LEOPARD","LIBELLULE","LICORNE","LITCHI","LOMBRIC","LOUTRE","MACARON","MAGICIEN","MAMBO","MANCHOT","MARACAS","MARATHON","MATELAS","MELON","MERINGUE","METEORE","MIMOSA","MOJITO","MOUSTIQUE","MUSCADE","NACHOS","NARVAL","NOISETTE","NOUILLE","OASIS","OCELOT","ORIGAMI","OTARIE","PAELLA","PAILLETTE","PALMIER","PANCAKE","PAPAYE","PAPILLON","PARACHUTE","PASTEQUE","PELICAN","PIMENT","PISTACHE","PISCINE","POPCORN","POTIRON","PRALINE","PUZZLE","PYRAMIDE","QUETZAL","QUINOA","RACLETTE","RADAR","RAVIOLI","REGGAE","REQUIN","RHINOCEROS","RISOTTO","RODEO","ROLLER","SAMOURAI","SANDWICH","SCOOTER","SCORPION","SERPENT","SKATE","SMOOTHIE","SORBET","SOUFFLE","SPAGHETTI","SQUELETTE","STEGOSAURE","SUMO","SURF","TAMARIN","TATOU","TEQUILA","TIRAMISU","TOFU","TOUPIE","TROMPETTE","TRUFFE","TUBA","UKULELE","VALISE","VAUTOUR","VIOLON","VOLLEY","WALKMAN","WOK","YAK","ZEPPELIN","ZUMBA"],
+  kids:["CHAT","LOUP","ZOO","KIWI","PIZZA","HIBOU","ZEBRE","JUDO","LAPIN","POMME","VELO","TORTUE","ROBOT","FUSEE","NUAGE","YOYO","KOALA","PANDA","SOLEIL","BISOU","DINO","OURS","FEE","LUNE","TIGRE","CANARD","BALLON","GATEAU","POULE","VACHE","MOUTON","COCHON","FRAISE","CITRON","BATEAU","TRAIN","AVION","LION","SINGE","REQUIN","PIRATE","ROI","REINE","DRAGON","NINJA","GLACE","BONBON","TOMATE","PIANO","TAMBOUR","YETI","KAYAK","HAMAC","IGLOO","JUNGLE","SIRENE","LUTIN","QUILLE","WAGON","XYLO","ANE","BEBE","BOUEE","BULLE","CAFARD","CAROTTE","CASTOR","CHAMEAU","CHEVAL","CHIOT","CLOWN","COCCINELLE","CRABE","CREPE","DAUPHIN","DODO","DOUDOU","ECUREUIL","ETOILE","FANTOME","FOURMI","FRITES","GAUFRE","GIRAFE","GORILLE","GRENOUILLE","HERISSON","HIPPO","IGUANE","JOUET","KANGOUROU","KARATE","LAMA","LICORNE","LOUTRE","MAGIE","MAMMOUTH","MANGUE","MELON","MOUCHE","MOUSTACHE","MUFFIN","NOUNOURS","ORANGE","OTARIE","PAPILLON","PARAPLUIE","PATE","PELUCHE","PINGOUIN","POISSON","POMPIER","POUSSIN","POUPEE","PUZZLE","QUICHE","RADIS","RAQUETTE","RENARD","ROSE","SAPIN","SERPENT","SOURIS","SUCETTE","TAUPE","TETINE","TOBOGGAN","TOUPIE","TRACTEUR","TRESOR","TULIPE","VAMPIRE","VIOLON","VOLCAN","WAPITI","XYLOPHONE","YAOURT","ZEBU","ZOMBIE","ARBRE","BALEINE","BANANE","BOUGIE","CADEAU","CASQUE","CERISE","CHAPEAU","CITROUILLE","COQUILLE","DINOSAURE","FLEUR","FORET","GLACON","HAMSTER","JARDIN","JUMELLES","LEGO","LIMACE","MARMOTTE","MOTO","MOUFLE","NAVETTE","NEIGE","NID","OEUF","OISEAU","OLIVE","PLAGE","PRINCESSE","RAISIN","SABLE","WIFI"],
+  pro:["DUPONT","MARTIN","BERTRAND","LEFEBVRE","GUILLAUME","ROUSSEAU","FONTAINE","MOREAU","PETIT","DUBOIS","BLANCHARD","VASSEUR","PERRIN","BONNET","THIBAULT","DESCHAMPS","CHEVALIER","LEBLANC","MERCIER","WEBER","KOWALSKI","NGUYEN","YILMAZ","BENOIT","DIALLO","FERREIRA","GARCIA","HOARAU","JOUBERT","QUENTIN","LAMBERT","FAURE","GIRARD","BONNEFOY","MARCHAND","DUVAL","DENIS","LEMOINE","PICARD","ROLLAND","BARBIER","BRUNET","CARON","DUMONT","FABRE","GAUTHIER","HENRY","JACQUET","LEROUX","MASSON","NOEL","OLIVIER","PERROT","RENAUD","SCHMITT","TESSIER","VIDAL","WAGNER","ZIMMERMANN","BOUCHARD","ANDRE","ARNAUD","AUBERT","BAILLY","BARON","BERTIN","BESSON","BLANC","BOYER","BRETON","BRUN","CARPENTIER","CARRE","CLEMENT","COLIN","COLLET","CORDIER","COSTE","DAVID","DELMAS","DESBOIS","DROUET","DUFOUR","DUMAS","DUPUIS","DURAND","ETIENNE","FERNANDEZ","FLEURY","FOURNIER","FRANCOIS","GAILLARD","GARNIER","GERMAIN","GILLET","GODARD","GOMEZ","GRONDIN","GUERIN","GUICHARD","HAMON","HUBERT","HUET","JULIEN","KLEIN","KOUASSI","LACROIX","LAURENT","LECLERC","LEGRAND","LEMAIRE","LOPEZ","LUCAS","MAILLARD","MALLET","MARIE","MARTINEZ","MATHIEU","MEYER","MICHEL","MOULIN","MULLER","NICOLAS","PAYET","PERRET","PHILIPPE","POIRIER","PREVOST","REMY","RENARD","REY","RICHARD","RIVIERE","ROBERT","ROBIN","ROCHE","ROGER","ROUX","ROYER","SANCHEZ","SIMON","TRAORE","VINCENT"]
 };
 /* mots vraiment aléatoires : on évite ceux des dernières parties */
 function freshWords(n){
@@ -697,14 +696,14 @@ async function copyText(t,el){try{await navigator.clipboard.writeText(t);el.text
 
 /* ---------- reconnaissance tolérante des mots-codes ---------- */
 const VARIANTS={
- A:["alpha","alfa","alpa","alphas","al fa","elfa"],B:["bravo","bravos","bra vo","brabo"],C:["charlie","charly","charli","sharly","charlies","tcharli"],
- D:["delta","deltas","del ta","delte"],E:["echo","eco","ecco","eko","echos","ego","et co"],F:["foxtrot","fox trot","foxtrott","fox","fox trop","fox tro"],
- G:["golf","golfe","golfs","gulf"],H:["hotel","hotels","otel","au tel"],I:["india","inde","indya","indiana","inde ya","indien"],J:["juliett","juliet","juliette","julie","julia"],
- K:["kilo","kilos","qui l'eau","ki lo"],L:["lima","limas","lime","li ma"],M:["mike","maik","maike","mic","mick","mik","mais que","maille","micke"],N:["november","novembre","no vembre"],
- O:["oscar","oscars","os car"],P:["papa","papas","pa pa"],Q:["quebec","kebec","kebek","quebek","que bec"],R:["romeo","romeos","romero","rome o"],
- S:["sierra","siera","ciera","sierras","si erra","si era"],T:["tango","tangos","tant go","tan go","tengo"],U:["uniform","uniforme","uniforms","uniformes"],
- V:["victor","victors","vic tor","victoire"],W:["whiskey","whisky","wisky","ouisky","ouiski","wiski","whiskys","whiskies","wiskey","visky","oui ski","ouisqui","huisky","whisk","wesky","wisk"],X:["xray","x ray","ex ray","x-ray","rayon x","ixe re","ix ray","x re","extra"],
- Y:["yankee","yankees","yanki","yankie","yanky","yan ki"],Z:["zulu","zoulou","zoulous","zulus","zou lou"]
+ A:["alpha","alfa","alpa","alphas","al fa","elfa","alphe","al pha","elpha"],B:["bravo","bravos","bra vo","brabo","brave o","bravô"],C:["charlie","charly","charli","sharly","charlies","tcharli","charlie's","charlyy","sharli","tchali"],
+ D:["delta","deltas","del ta","delte","del ta","delt"],E:["echo","eco","ecco","eko","echos","ego","et co","écho","é co","hécho","echoes","eko","èco","eco"],F:["foxtrot","fox trot","foxtrott","fox","fox trop","fox tro","fox-trot","fox trotte","foxtrote","foxe"],
+ G:["golf","golfe","golfs","gulf","golfe","golph","gol"],H:["hotel","hotels","otel","au tel","hôtel","o tel","eau tel","hotelle","otelle"],I:["india","inde","indya","indiana","inde ya","indien","india","in dia","indi","indya","inde ia"],J:["juliett","juliet","juliette","julie","julia","juliet","julien","juli","juliète"],
+ K:["kilo","kilos","qui l'eau","ki lo","kilo","quilo","qui lo","kilô","cilo","kilow"],L:["lima","limas","lime","li ma","lima","lina","li ma","limah"],M:["mike","maik","maike","mic","mick","mik","mais que","maille","micke","maïk","maïc","maik","mike's","maïque","mayk"],N:["november","novembre","no vembre","novembre","novemba","nov","no vembre","novembe"],
+ O:["oscar","oscars","os car","oscar","os car","oscare"],P:["papa","papas","pa pa","papa","pas pas","pa pa","papaa"],Q:["quebec","kebec","kebek","quebek","que bec","québec","quebecq","ké bec","kébec"],R:["romeo","romeos","romero","rome o","roméo","rome o","romé o","romeo's"],
+ S:["sierra","siera","ciera","sierras","si erra","si era","sierra","ciara","sierah","siéra"],T:["tango","tangos","tant go","tan go","tengo","tango","temps go","tant gaux","tangue","tangô","tan gaux"],U:["uniform","uniforme","uniforms","uniformes","uniforme","uni forme","uniform's","unifor"],
+ V:["victor","victors","vic tor","victoire","victor","vic tor","victore"],W:["whiskey","whisky","wisky","ouisky","ouiski","wiski","whiskys","whiskies","wiskey","visky","oui ski","ouisqui","huisky","whisk","wesky","wisk","ouisky","oui ski","wisky","whisky's","whisqui","houiski","ouiskie"],X:["xray","x ray","ex ray","x-ray","rayon x","ixe re","ix ray","x re","extra","x-ray","ixe ray","ix ré","ixrey","x rai","x raie","ixe rè","eks ray","x rey"],
+ Y:["yankee","yankees","yanki","yankie","yanky","yan ki","yankee","yanqui","yan qui","yanni","yanki","yankey","yen qui"],Z:["zulu","zoulou","zoulous","zulus","zou lou","zoulou","zoo lou","zou lou","zoolou","zoulous"]
 };
 function key(s){
   return norm(s).toLowerCase().replace(/ph/g,"f").replace(/qu/g,"k").replace(/ck/g,"k").replace(/c(?=[aou])/g,"k")
@@ -716,25 +715,31 @@ function sim(a,b){if(!a||!b)return 0;return 1-lev(a,b)/Math.max(a.length,b.lengt
 function bestSim(str,letter){let s=0;for(const v of VK[letter]){const x=sim(str,v);if(x>s)s=x}return s}
 function tokens(text){return norm(text).toLowerCase().replace(/[-,.;:!?]/g," ").split(/\s+/).filter(Boolean)}
 const NOISE=new Set(["et","euh","heu","comme","puis","alors","le","la","un","une","de","and","the","uh","um","ok","oui","non","so","then"]);
-function run(toks,word,pos,partial){
-  let i=0;
+const SIMC=new Map();
+function bs(str,letter){const k=str+"|"+letter;let v=SIMC.get(k);if(v===undefined){v=bestSim(str,letter);if(SIMC.size>30000)SIMC.clear();SIMC.set(k,v)}return v}
+/* Avance dans le mot en ignorant tout ce qui ne correspond pas (répétitions, « euh », recommencements).
+   firm = lettres sûres ; pos peut inclure une lettre en cours de prononciation (« whis… »). */
+function adv(toks,word,pos,partial){
+  let i=0,firm=pos;
   while(i<toks.length&&pos<word.length){
-    const exp=word[pos];
-    if(NOISE.has(toks[i])&&bestSim(key(toks[i]),exp)<.9){i++;continue}
-    let best=0,used=1;
-    for(let n=1;n<=3&&i+n<=toks.length;n++){const s=bestSim(key(toks.slice(i,i+n).join("")),exp);if(s>best+.05){best=s;used=n}}
-    if(best>=.55){pos++;i+=used;continue}
-    /* pendant que la personne parle : un début de mot suffit (« whis… », « nov… ») */
-    if(partial&&i===toks.length-1){const k=key(toks[i]);if(k.length>=3&&VK[exp].some(v=>v.startsWith(k))){pos++;i++;continue}}
-    let other=null,os=0;
-    for(const L of Object.keys(VK)){if(L===exp)continue;for(let n=1;n<=2&&i+n<=toks.length;n++){const s=bestSim(key(toks.slice(i,i+n).join("")),L);if(s>os){os=s;other=L}}}
-    if(os>=.8)return{pos,wrong:other};
+    const exp=word[pos];let best=0,used=1;
+    for(let n=1;n<=3&&i+n<=toks.length;n++){const s=bs(key(toks.slice(i,i+n).join("")),exp);if(s>best+.05){best=s;used=n}}
+    if(best>=.55){pos++;i+=used;firm=pos;continue}
+    if(partial&&i===toks.length-1){const k=key(toks[i]);if(k.length>=2&&VK[exp].some(v=>v.startsWith(k)&&k.length>=Math.min(3,v.length-1))){pos++;i++;continue}}
     i++;
   }
-  return{pos,wrong:null};
+  return{pos,firm};
 }
-
-
+function run(toks,word,pos,partial){
+  const r=adv(toks,word,pos,partial);
+  if(r.pos>pos||partial)return{pos:r.pos,firm:r.firm,wrong:null};
+  /* aucune avancée : on signale une erreur seulement si une autre lettre est clairement dite
+     (et pas une lettre déjà validée qu'on répète) */
+  const done=new Set(word.slice(0,pos));let other=null,os=0;
+  for(let i=0;i<toks.length;i++){const k=key(toks[i]);if(k.length<2||NOISE.has(toks[i]))continue;
+    for(const Lt of Object.keys(VK)){if(Lt===word[pos]||done.has(Lt))continue;const s=bs(k,Lt);if(s>os){os=s;other=Lt}}}
+  return{pos,firm:pos,wrong:os>=.85?other:null};
+}
 
 /* ================= Version et navigation ================= */
 let V=null;
@@ -789,18 +794,25 @@ const L={rec:null,want:false,lang:"fr-FR",h:null,skip:0,cut:false};
 function listen(h){if(!SR){h.blocked&&h.blocked("nosr");return}L.h=h;L.want=true;launch()}
 function launch(){
   try{
-    const r=new SR();L.rec=r;r.lang=L.lang;r.interimResults=true;r.continuous=true;r.maxAlternatives=5;L.skip=0;
+    const r=new SR();L.rec=r;r.lang=L.lang;r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
+    L.base=0;L.cutIdx=-1;L.cutTok=0;
+    const nt=t=>{t=t.trim();return t?t.split(/\s+/).length:0};
     r.onresult=e=>{
-      let interim="";L.cut=false;
-      for(let i=Math.max(e.resultIndex,L.skip);i<e.results.length;i++){
-        const res=e.results[i];
-        if(res.isFinal){const alts=[];for(let k=0;k<res.length;k++)alts.push(res[k].transcript);L.skip=i+1;L.h&&L.h.final(alts);if(L.cut){L.skip=e.results.length;return}}
-        else interim+=" "+res[0].transcript;
+      for(let i=Math.max(e.resultIndex,L.base);i<e.results.length;i++){
+        const res=e.results[i];if(!L.h)return;
+        const drop=i===L.cutIdx?L.cutTok:0;
+        const strip=t=>drop?t.trim().split(/\s+/).slice(drop).join(" "):t.trim();
+        L.cut=false;
+        if(res.isFinal){
+          const alts=[];for(let k=0;k<res.length;k++){const a=strip(res[k].transcript);if(a)alts.push(a)}
+          L.base=i+1;if(alts.length)L.h.final(alts);
+        }else{const t=strip(res[0].transcript);if(t)L.h.interim(t)}
+        /* mot réussi : on garde ce qui sera dit ensuite dans la même phrase */
+        if(L.cut){L.cut=false;L.cutIdx=i;L.cutTok=nt(res[0].transcript);if(!res.isFinal)L.base=i}
       }
-      if(interim.trim()&&L.h){L.h.interim(interim.trim());if(L.cut)L.skip=e.results.length}
     };
     r.onerror=e=>{if(["not-allowed","service-not-allowed","audio-capture","network"].includes(e.error)){L.want=false;const h=L.h;L.h=null;h&&h.blocked&&h.blocked(e.error)}};
-    r.onend=()=>{if(L.want)setTimeout(()=>{if(L.want)launch()},60)};
+    r.onend=()=>{if(L.want)setTimeout(()=>{if(L.want)launch()},30)};
     r.start();
   }catch(err){L.want=false;const h=L.h;L.h=null;h&&h.blocked&&h.blocked("err")}
 }
@@ -1047,7 +1059,7 @@ function nextWord(){
 }
 function renderSlots(tentative,hint){
   mic.tent=tentative;
-  const s=$("#slots");s.innerHTML="";
+  const s=$("#slots");s.innerHTML="";s.style.setProperty("--n",Math.max(mic.word.length,5));
   [...mic.word].forEach((c,i)=>{
     const d=document.createElement("div");d.className="lt";let w="";
     if(i<mic.pos){d.classList.add("ok");w=MAP[c][1]}
@@ -1192,16 +1204,16 @@ function drawFrame(){
     x.fillStyle=run?"#ffd23f":"#fff";rrect(x,W/2-150,210,300,110,55);x.fill();
     x.fillStyle="#0f1222";x.font=`800 72px ${font}`;x.fillText(ch,W/2,267);
     const mw=$("#mWord"),cd=mw.classList.contains("cd"),wtxt=mw.classList.contains("hide")?"":mw.textContent;
-    x.fillStyle=cd?"#ffd23f":"#fff";x.font=cd?`800 260px ${font}`:`800 ${wtxt.length>8?84:110}px ${font}`;x.fillText(wtxt,W/2,cd?560:470);
+    x.fillStyle=cd?"#ffd23f":"#fff";x.font=cd?`800 260px ${font}`:`800 ${Math.min(110,Math.floor(1000/Math.max(wtxt.length,1)))}px ${font}`;x.fillText(wtxt,W/2,cd?560:470);
     if(!cd&&mic.word){
-      const w=mic.word,per=Math.min(w.length,6),sz=88,gp=12,rows=Math.ceil(w.length/per);
+      const w=mic.word,per=w.length,gp=10,sz=Math.min(88,Math.floor((W-60-gp*(per-1))/per));
       [...w].forEach((c,i)=>{
         const r=Math.floor(i/per),inRow=Math.min(per,w.length-r*per),col=i-r*per;
         const X=W/2-(inRow*sz+(inRow-1)*gp)/2+col*(sz+gp),Y=580+r*(sz+56);
         const ok=i<mic.pos||i<(mic.tent||0),ko=i===mic.pos&&mic.err;
         x.fillStyle=ok?"#12b76a":ko?"#f04438":"rgba(255,255,255,.16)";rrect(x,X,Y,sz,sz,18);x.fill();
-        x.fillStyle="#fff";x.font=`800 44px ${font}`;x.fillText(c,X+sz/2,Y+sz/2+2);
-        if(ok){x.font=`700 17px ${font}`;x.fillStyle="#9ff0c8";x.fillText(MAP[c][1],X+sz/2,Y+sz+20)}
+        x.fillStyle="#fff";x.font=`800 ${Math.round(sz*.5)}px ${font}`;x.fillText(c,X+sz/2,Y+sz/2+2);
+        if(ok){x.font=`700 ${Math.min(17,Math.round(sz/4.6))}px ${font}`;x.fillStyle="#9ff0c8";x.fillText(MAP[c][1],X+sz/2,Y+sz+20)}
       });
     }
   }
@@ -1272,16 +1284,18 @@ function commit(alts){
   for(const a of alts){const r=run(tokens(a),mic.word,mic.pos);if(!best||(r.pos>best.pos)||(r.pos===best.pos&&best.wrong&&!r.wrong))best=r}
   if(best.pos>mic.pos){mic.pos=best.pos;mic.err=null}
   if(mic.pos>=mic.word.length)return win();
-  if(best.wrong){
+  if(best.wrong&&!mic.err){
     mic.err=best.wrong;mic.errors++;mic.hadErr=true;if(mic.wordErr)mic.wordErr[mic.count-1]=1;if(mic.mode.k==="libre"){mic.streak=0;showBest()}
     $("#mT").innerHTML=`<span style="color:var(--ko)">${mic.word[mic.pos]} = ${MAP[mic.word[mic.pos]][1]}</span>`;
-  }else if(mic.pos>0&&mic.mode.k==="libre"){$("#mT").innerHTML=`Ensuite : ${MAP[mic.word[mic.pos]][1]}…`}
+  }else if(mic.pos>0&&mic.mode.k==="libre"&&!mic.err){$("#mT").innerHTML=`Ensuite : ${MAP[mic.word[mic.pos]][1]}…`}
   renderSlots(0,V==="kids"&&mic.mode.k==="libre");
 }
+/* en direct : les lettres sûres sont validées tout de suite, sans attendre la fin de la phrase */
 function preview(text){
   if(mic.done)return;
   const r=run(tokens(text),mic.word,mic.pos,true);
   if(r.pos>=mic.word.length){mic.pos=r.pos;return win()}
+  if(r.firm>mic.pos){mic.pos=r.firm;mic.err=null;$("#mT").textContent=""}
   renderSlots(r.pos,V==="kids"&&mic.mode.k==="libre");
 }
 function noteMic(msg){show("#mNote",true);$("#mNote").textContent="🎙️ "+msg}
@@ -1300,6 +1314,7 @@ $("#abortBtn").onclick=()=>abortRun(false);
 $("#mHint").onclick=()=>{renderSlots(0,true);mic.hadErr=true;mic.streak=0;showBest()};
 $("#mNext").onclick=()=>{mic.streak=0;showBest();nextWord()};
 
+(function(){const w=$("#mWord");const f=()=>w.style.setProperty("--len",Math.max(5,[...w.textContent].length));new MutationObserver(f).observe(w,{childList:true,characterData:true,subtree:true});f()})();
 /* ================= Accueil animé ================= */
 const FACTS=["🛫 Norme internationale depuis 1956.","🚓 La police lit les plaques comme ça : Echo Bravo 609…","🌍 Compris en français, en anglais et en espagnol.","📞 Fini les « B comme Bernard ? »"];
 let flipT=0,factI=0;
