@@ -346,10 +346,23 @@ body.gameopen{overflow:hidden}
 body.gameopen .nav{display:none!important}
 /* caméra selfie du mode tournage */
 #cam,.shade,.filmtip{display:none}
-body.film #cam{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);z-index:0}
-body.film .shade{display:block;position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#0f1222cc 0%,#0f122255 35%,#0f122277 65%,#0f1222dd 100%)}
-body.film.camoff #cam,body.film.camoff .shade{display:none}
-body.film .game>*:not(#cam):not(.shade):not(.filmhead){position:relative;z-index:1}
+#camBg{display:none}
+body.film #camBg{display:block;position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;transform:scaleX(-1);filter:blur(26px) brightness(.55) saturate(1.2);z-index:0}
+body.film #cam{display:block;position:fixed;left:0;top:0;width:100%;height:100%;object-fit:fill;transform:scaleX(-1);z-index:0}
+body.film #camZoom{background:#ffffff22;color:#fff;border-radius:999px;width:36px;height:36px;font-size:16px;flex:none}
+#camZoom{display:none}body.film #camZoom{display:block}
+.vsheet{position:fixed;inset:0;z-index:90;background:#0f1222ee;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));color:#fff}
+.vsheet.hide{display:none}
+.vs-in{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.vs-t{font-size:24px;font-weight:800}
+.vs-v{width:auto;max-width:100%;height:min(52vh,560px);aspect-ratio:9/16;border-radius:18px;background:#000;object-fit:contain}
+.vs-big{width:100%;font-size:18px;padding:16px!important;color:#0f1222!important;background:#ffd23f!important}
+.vs-h{font-size:13px;color:#ffffffc0;margin:0;line-height:1.4}
+.vs-row{display:flex;gap:10px;justify-content:center}.vs-row .btn{color:#0f1222}
+.vs-msg{font-size:13px;color:#7ef0b5;min-height:18px}
+body.film .shade{display:block;position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#0f1222b0 0%,#0f122218 26%,#0f122218 60%,#0f1222c0 100%)}
+body.film.camoff #cam,body.film.camoff #camBg,body.film.camoff .shade{display:none}
+body.film .game>*:not(#cam):not(#camBg):not(.shade):not(.filmhead){position:relative;z-index:1}
 body.film .filmhead{z-index:2}
 body.film .filmtip{display:block;text-align:center;font-size:13px;color:#ffffffd0;margin:10px auto 0;max-width:420px}
 body.film .filmtip:empty{display:none}
@@ -555,8 +568,8 @@ body{padding-top:env(safe-area-inset-top)}body.film .game{padding-top:calc(70px 
     <div class="gpage hide" id="gpage">
     <div class="ghead"><button class="gback" id="gBack">← Retour</button><div><div class="gt" id="gTitle"></div><div class="gd" id="gDesc"></div></div></div>
     <div class="card game">
-      <video id="cam" playsinline muted autoplay></video><div class="shade"></div>
-      <div class="filmhead"><span class="sc-logo">PV</span><span>Papa Victor</span><span class="recdot">● REC</span><span class="tag">#DéfiPapaVictor</span><button id="filmExit" aria-label="Quitter le mode tournage">✕</button></div>
+      <video id="camBg" playsinline muted autoplay aria-hidden="true"></video><video id="cam" playsinline muted autoplay></video><div class="shade"></div>
+      <div class="filmhead"><span class="sc-logo">PV</span><span>Papa Victor</span><span class="recdot">● REC</span><span class="tag">#DéfiPapaVictor</span><button id="camZoom" aria-label="Cadrage de la caméra">🔍</button><button id="filmExit" aria-label="Quitter le mode tournage">✕</button></div>
       <div class="hud">
         <span class="pill" id="mInfo">Prêt ?</span>
         <span class="chrono" id="chrono">0,0</span>
@@ -567,7 +580,7 @@ body{padding-top:env(safe-area-inset-top)}body.film .game{padding-top:calc(70px 
       <div class="letters" id="slots"></div>
       <div id="startZone"><button class="btn pri" id="startBtn">▶ Partir !</button>
         <p class="filmtip" id="camNote"></p>
-        <p class="filmtip">Astuce : lancez l'enregistrement d'écran de votre téléphone avant d'appuyer sur « Partir » pour garder la vidéo avec le son.</p></div>
+        <p class="filmtip">🎬 La vidéo s'enregistre toute seule, du compte à rebours au score. 🔍 change le cadrage.</p></div>
       <div id="micZone" class="hide">
         <button class="mic" id="micBtn" aria-label="Micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <div class="heard" id="heard"></div>
@@ -603,6 +616,14 @@ body{padding-top:env(safe-area-inset-top)}body.film .game{padding-top:calc(70px 
 
 <nav class="nav hide" id="navBottom"></nav>
 
+<div id="vidSheet" class="vsheet hide"><div class="vs-in">
+  <div class="vs-t" id="vsTitle">🎬 Votre vidéo est prête</div>
+  <video id="vsVideo" controls playsinline muted loop class="vs-v"></video>
+  <button class="btn pri vs-big" id="vsShare">📤 Partager ou enregistrer</button>
+  <p class="vs-h" id="vsHelp"></p>
+  <div class="vs-row"><button class="btn" id="vsSave">💾 Télécharger</button><button class="btn" id="vsClose">Fermer</button></div>
+  <div class="vs-msg" id="vsMsg"></div>
+</div></div>
 <script>
 /* ================= Données ================= */
 const N=[
@@ -1033,6 +1054,7 @@ function ensureInput(){
 }
 function startRec(){unlisten();$("#micBtn").classList.add("on");$("#heard").textContent=V==="kids"?"Je t'écoute…":"Je vous écoute…";listen(gameH)}
 function startRun(){
+  show("#vidSheet",false);
   if(mic.mode.k==="prenom"&&cleanName().length<2){$("#mT").innerHTML=`<span style="color:var(--ko)">${V==="kids"?"Écris d'abord ton prénom.":"Tapez d'abord un prénom."}</span>`;$("#prenomIn").focus();return}
   const W=WORDS[V];
   mic.queue=mic.mode.world?worldWords(mic.mode.n):mic.mode.k==="sprint"?freshWords(mic.mode.n):mic.mode.k==="jour"?[dailyWord()]:[cleanName()];
@@ -1118,7 +1140,7 @@ function finishRun(){
     <div id="copied" class="muted" style="font-size:13px;margin-top:8px;min-height:18px"></div>`;
   $("#resBox .sc-mode").textContent=label;
   $("#resBox .sc-words").textContent=words;
-  lastShare=share+(APP_URL&&V!=="pro"?"\n"+APP_URL:"");lastCard={label,pts,time,ft,sq,words};
+  lastShare=share+(APP_URL&&V!=="pro"?"\n"+APP_URL:"");lastCard={label,pts,time,ft,sq,words};lastCardBlob=null;makeCardBlob(lastCard).then(b=>lastCardBlob=b);
   VR.result={label,pts,time,ft,marks:mic.wordErr};
   if(VR.rec)VR.stopT=setTimeout(()=>recStop(false),2600);
   document.querySelectorAll("#resBox .soc").forEach(b=>b.onclick=()=>shareTo(b.dataset.s,$("#copied")));
@@ -1180,9 +1202,15 @@ function rrect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,
 function drawFrame(){
   const x=VR.ctx,W=720,H=1280,font=getComputedStyle(document.body).fontFamily,v=$("#cam");
   if(camStream&&v.videoWidth){
-    const s=Math.max(W/v.videoWidth,H/v.videoHeight),dw=v.videoWidth*s,dh=v.videoHeight*s;
+    const vw=v.videoWidth,vh=v.videoHeight,cs=Math.max(W/vw,H/vh);
+    /* fond : la même image, floutée (réduite puis agrandie), pour remplir sans zoomer le visage */
+    const sm=VR.small||(VR.small=document.createElement("canvas"));sm.width=36;sm.height=64;const sx=sm.getContext("2d");
+    sx.drawImage(v,(36-vw*cs*36/W)/2,(64-vh*cs*64/H)/2,vw*cs*36/W,vh*cs*64/H);
+    x.save();x.translate(W,0);x.scale(-1,1);x.imageSmoothingEnabled=true;x.drawImage(sm,-20,-20,W+40,H+40);x.restore();
+    x.fillStyle="rgba(15,18,34,.45)";x.fillRect(0,0,W,H);
+    const s=camFit(vw,vh,W,H),dw=vw*s,dh=vh*s;
     x.save();x.translate(W,0);x.scale(-1,1);x.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);x.restore();
-    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(15,18,34,.8)");g.addColorStop(.35,"rgba(15,18,34,.3)");g.addColorStop(.7,"rgba(15,18,34,.45)");g.addColorStop(1,"rgba(15,18,34,.85)");x.fillStyle=g;x.fillRect(0,0,W,H);
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(15,18,34,.7)");g.addColorStop(.26,"rgba(15,18,34,.1)");g.addColorStop(.6,"rgba(15,18,34,.1)");g.addColorStop(1,"rgba(15,18,34,.75)");x.fillStyle=g;x.fillRect(0,0,W,H);
   }else{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#3d5afe");g.addColorStop(.55,"#1b1f5e");g.addColorStop(1,"#0f1222");x.fillStyle=g;x.fillRect(0,0,W,H)}
   x.textBaseline="middle";
   x.fillStyle="#ffd23f";rrect(x,36,44,64,64,18);x.fill();
@@ -1225,9 +1253,23 @@ function videoReady(){
   box.innerHTML=`<video src="${url}" controls playsinline muted class="vprev"></video><div class="row center" style="justify-content:center;margin-top:8px"><button class="btn sm pri" id="vShare">📤 Partager la vidéo</button><button class="btn sm" id="vSave">💾 Enregistrer</button></div>`;
   $("#vShare").onclick=()=>shareFile(VR.blob,"papa-victor."+VR.ext,lastShare,$("#copied"));
   $("#vSave").onclick=()=>saveFile(VR.blob,"papa-victor."+VR.ext,$("#copied"));
+  openVidSheet(url);
 }
+function openVidSheet(url){
+  const k=V==="kids",ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  $("#vsTitle").textContent=k?"🎬 Ta vidéo est prête !":"🎬 Votre vidéo est prête";
+  $("#vsHelp").textContent=ios?(k?"Choisis « Enregistrer la vidéo » pour la garder dans tes photos, ou Instagram, TikTok…":"Choisissez « Enregistrer la vidéo » pour la garder dans vos photos, ou Instagram, TikTok, WhatsApp…")
+    :(k?"Choisis Instagram, TikTok… ou « Télécharger » pour la garder dans le téléphone.":"Choisissez Instagram, TikTok, WhatsApp… ou « Télécharger » pour la garder dans le téléphone.");
+  $("#vsMsg").textContent="";
+  const v=$("#vsVideo");v.src=url;v.play().catch(()=>{});
+  show("#vidSheet",true);
+}
+$("#vsShare").onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(lastShare).catch(()=>{})}catch(e){}
+  shareFile(VR.blob,"papa-victor."+VR.ext,lastShare,$("#vsMsg")).then(ok=>{if(ok)$("#vsMsg").textContent="Légende copiée ✓ Collez-la sous la vidéo."})};
+$("#vsSave").onclick=()=>saveFile(VR.blob,"papa-victor."+VR.ext,$("#vsMsg"));
+$("#vsClose").onclick=()=>{const v=$("#vsVideo");v.pause();show("#vidSheet",false)};
 /* ===== Partage ===== */
-let lastShare="",lastCard=null;
+let lastShare="",lastCard=null,lastCardBlob=null;
 async function shareFile(blob,name,text,msg){
   try{
     const f=new File([blob],name,{type:blob.type});
@@ -1249,8 +1291,8 @@ async function shareTo(where,msg){
   if(where==="tg")return open1(`https://t.me/share/url?url=${u}&text=${t}`);
   if(where==="fb"){if(!APP_URL){msg.textContent="Facebook a besoin de l'adresse publique de l'appli (version GitHub).";return}return open1(`https://www.facebook.com/sharer/sharer.php?u=${u}`)}
   // Instagram, TikTok, Snapchat et partage natif : on passe par le partage du téléphone avec la vidéo ou l'image
-  try{await navigator.clipboard.writeText(text)}catch(e){}
-  const blob=VR.blob||await makeCardBlob(lastCard),name=VR.blob?"papa-victor."+VR.ext:"papa-victor-score.png";
+  try{navigator.clipboard&&navigator.clipboard.writeText(text).catch(()=>{})}catch(e){}
+  const blob=VR.blob||lastCardBlob||await makeCardBlob(lastCard),name=VR.blob?"papa-victor."+VR.ext:"papa-victor-score.png";
   const ok=await shareFile(blob,name,text,msg);
   if(ok&&where!=="native")msg.textContent=`Légende copiée ✓ Choisissez ${where==="insta"?"Instagram":where==="tiktok"?"TikTok":"Snapchat"} dans la liste.`;
 }
@@ -1258,21 +1300,31 @@ function open1(url){const a=document.createElement("a");a.href=url;a.target="_bl
 
 /* mode tournage */
 let camStream=null;
+/* cadrage : 0 = toute l'image (pas de zoom), 1 = plein écran recadré */
+const CAMZ=[0,.45,1];let camZi=+(store("pv-camz")||0)||0;
+function camFit(vw,vh,W,H){const c=Math.max(W/vw,H/vh),n=Math.min(W/vw,H/vh);return n+(c-n)*CAMZ[camZi]}
+function layoutCam(){
+  const v=$("#cam");if(!v||!v.videoWidth)return;
+  const W=innerWidth,H=innerHeight,k=camFit(v.videoWidth,v.videoHeight,W,H),dw=v.videoWidth*k,dh=v.videoHeight*k;
+  Object.assign(v.style,{width:dw+"px",height:dh+"px",left:(W-dw)/2+"px",top:(H-dh)/2+"px"});
+}
+addEventListener("resize",layoutCam);
+$("#camZoom").onclick=()=>{camZi=(camZi+1)%CAMZ.length;store("pv-camz",String(camZi));layoutCam()};
 function setFilm(on){
   document.body.classList.toggle("film",on);window.scrollTo(0,0);
-  if(on)startCam();else{recStop(true);stopCam()}
+  if(on)startCam();else{recStop(true);stopCam();show("#vidSheet",false)}
 }
 function startCam(){
   document.body.classList.add("camoff");$("#camNote").textContent="";
   const md=navigator.mediaDevices;
   if(!md||!md.getUserMedia){$("#camNote").textContent="📷 La caméra n'est pas disponible dans ce navigateur.";return}
-  const vid={facingMode:"user",width:{ideal:720},height:{ideal:1280}};
+  const vid={facingMode:"user",width:{ideal:1280},height:{ideal:960}};
   md.getUserMedia({video:vid,audio:{echoCancellation:true,noiseSuppression:true}}).catch(()=>md.getUserMedia({video:vid,audio:false})).then(st=>{
     if(!document.body.classList.contains("film")){st.getTracks().forEach(t=>t.stop());return}
-    camStream=st;const v=$("#cam");v.srcObject=st;v.play().catch(()=>{});document.body.classList.remove("camoff");
+    camStream=st;const v=$("#cam");v.onloadedmetadata=v.onresize=layoutCam;v.srcObject=st;v.play().catch(()=>{});const bg=$("#camBg");bg.srcObject=st;bg.play().catch(()=>{});document.body.classList.remove("camoff");
   }).catch(()=>{$("#camNote").textContent=inFrame?"📷 La caméra est bloquée dans l'aperçu claude.ai. Elle fonctionne dans l'appli installée sur votre téléphone.":"📷 Caméra refusée. Autorisez-la dans les réglages du navigateur, puis réessayez."});
 }
-function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}const v=$("#cam");if(v)v.srcObject=null;document.body.classList.add("camoff")}
+function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}const v=$("#cam");if(v)v.srcObject=null;$("#camBg").srcObject=null;document.body.classList.add("camoff")}
 $("#filmBtn").onclick=()=>setFilm(true);
 $("#filmExit").onclick=()=>setFilm(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("film"))setFilm(false)});
